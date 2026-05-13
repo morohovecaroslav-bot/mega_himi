@@ -3,23 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Хімія 9 клас — Мороховець Ярослав</title>
+  <title>Хімія 9 клас Мороховець Ярослав</title>
 
   <style>
     :root {
-      --bg: #02030d;
-      --card: rgba(255,255,255,0.075);
-      --card2: rgba(255,255,255,0.11);
-      --line: rgba(0,234,255,0.18);
+      --bg: #050816;
+      --bg2: #081022;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.13);
       --text: #eef8ff;
-      --muted: rgba(238,248,255,0.72);
-      --cyan: #00eaff;
-      --pink: #ff2bd6;
-      --green: #2cff9a;
-      --yellow: #ffe66d;
-      --red: #ff4d6d;
-      --shadow: 0 18px 60px rgba(0,0,0,0.45);
-      --radius: 26px;
+      --muted: #9fb4c9;
+      --a: #00eaff;
+      --b: #895cff;
+      --c: #00ff9d;
+      --danger: #ff3d81;
+      --warn: #ffd166;
+      --good: #35ffb7;
+      --glass: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.14);
+      --shadow: 0 0 32px rgba(0,234,255,.22), 0 0 80px rgba(137,92,255,.15);
+      --radius: 24px;
+      --blur: blur(18px);
     }
 
     * {
@@ -33,14 +37,14 @@
     }
 
     body {
-      font-family: Inter, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 16% 12%, rgba(0,234,255,0.16), transparent 32%),
-        radial-gradient(circle at 78% 20%, rgba(255,43,214,0.13), transparent 32%),
-        radial-gradient(circle at 50% 92%, rgba(44,255,154,0.09), transparent 34%),
-        linear-gradient(180deg, #02030d, #07051a 55%, #02030a);
       min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(0,234,255,.16), transparent 30%),
+        radial-gradient(circle at 92% 18%, rgba(137,92,255,.20), transparent 33%),
+        radial-gradient(circle at 28% 88%, rgba(0,255,157,.11), transparent 28%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
       overflow-x: hidden;
     }
 
@@ -48,2052 +52,2799 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -2;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
       background-size: 42px 42px;
-      mask-image: radial-gradient(circle at 50% 20%, black, transparent 75%);
+      mask-image: radial-gradient(circle at center, black, transparent 76%);
+      z-index: -6;
     }
 
     body::after {
       content: "";
       position: fixed;
-      inset: 0;
-      z-index: -1;
+      inset: -40%;
       pointer-events: none;
-      background: rgba(2, 5, 14, 0.30);
-    }
-
-    body.bg-space {
       background:
-        radial-gradient(circle at 18% 18%, rgba(116, 88, 255, 0.22), transparent 34%),
-        radial-gradient(circle at 82% 24%, rgba(0, 234, 255, 0.16), transparent 32%),
-        radial-gradient(circle at 50% 100%, rgba(255, 230, 109, 0.10), transparent 35%),
-        linear-gradient(180deg, #02030d, #08051e 55%, #02030a);
+        conic-gradient(
+          from 160deg,
+          transparent,
+          rgba(0,234,255,.08),
+          transparent,
+          rgba(137,92,255,.10),
+          transparent,
+          rgba(0,255,157,.07),
+          transparent
+        );
+      animation: spinBackground 34s linear infinite;
+      z-index: -7;
     }
 
-    body.bg-toxic {
-      background:
-        radial-gradient(circle at 20% 15%, rgba(44, 255, 154, 0.22), transparent 34%),
-        radial-gradient(circle at 80% 28%, rgba(178, 255, 89, 0.15), transparent 34%),
-        radial-gradient(circle at 45% 95%, rgba(0, 234, 255, 0.10), transparent 38%),
-        linear-gradient(180deg, #02110a, #05251c 55%, #020806);
+    @keyframes spinBackground {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    body.bg-plasma {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255, 43, 214, 0.26), transparent 34%),
-        radial-gradient(circle at 76% 18%, rgba(255, 77, 109, 0.18), transparent 34%),
-        radial-gradient(circle at 55% 92%, rgba(0, 234, 255, 0.14), transparent 38%),
-        linear-gradient(180deg, #120017, #100820 55%, #05020c);
+    .chem-fly-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -2;
     }
 
-    body.bg-paper {
-      background:
-        radial-gradient(circle at 18% 14%, rgba(0, 234, 255, 0.12), transparent 34%),
-        radial-gradient(circle at 82% 25%, rgba(255, 230, 109, 0.10), transparent 32%),
-        linear-gradient(180deg, #0b1020, #111827 55%, #070b14);
+    .chem-particle {
+      position: absolute;
+      left: var(--x);
+      top: 110vh;
+      color: var(--col);
+      font-weight: 900;
+      font-size: var(--size);
+      text-shadow: 0 0 14px currentColor, 0 0 34px currentColor;
+      opacity: .66;
+      filter: blur(.05px);
+      animation: flyChem var(--time) linear infinite;
+      animation-delay: var(--delay);
+      transform: rotate(var(--rot));
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .chem-particle svg {
+      width: var(--svg);
+      height: var(--svg);
+      filter: drop-shadow(0 0 14px currentColor);
     }
 
-    button, input, select {
-      font: inherit;
+    @keyframes flyChem {
+      0% {
+        transform: translate3d(0,0,0) rotate(var(--rot)) scale(.85);
+        opacity: 0;
+      }
+      10% {
+        opacity: .72;
+      }
+      50% {
+        transform: translate3d(var(--drift), -58vh, 0) rotate(calc(var(--rot) + 130deg)) scale(1.05);
+      }
+      90% {
+        opacity: .6;
+      }
+      100% {
+        transform: translate3d(calc(var(--drift) * 1.7), -125vh, 0) rotate(calc(var(--rot) + 310deg)) scale(.9);
+        opacity: 0;
+      }
     }
 
-    button {
-      border: 1px solid rgba(0,234,255,0.25);
-      color: var(--text);
-      background: linear-gradient(135deg, rgba(0,234,255,0.16), rgba(255,43,214,0.10));
-      padding: 11px 16px;
+    .orb {
+      position: fixed;
+      width: 380px;
+      height: 380px;
       border-radius: 999px;
-      cursor: pointer;
-      font-weight: 850;
-      transition: 0.22s;
-      box-shadow: 0 0 0 rgba(0,0,0,0);
+      filter: blur(70px);
+      opacity: .42;
+      z-index: -4;
+      animation: orbMove 13s ease-in-out infinite alternate;
     }
 
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 22px rgba(0,234,255,0.20);
-      border-color: rgba(0,234,255,0.50);
+    .orb.one {
+      left: -130px;
+      top: 12%;
+      background: var(--a);
     }
 
-    input, select {
-      width: 100%;
-      border: 1px solid rgba(0,234,255,0.24);
-      color: var(--text);
-      background: rgba(0,0,0,0.25);
-      padding: 12px 14px;
-      border-radius: 16px;
-      outline: none;
-      margin-top: 8px;
+    .orb.two {
+      right: -150px;
+      top: 40%;
+      background: var(--b);
+      animation-delay: -4s;
     }
 
-    option {
-      background: #07101f;
+    .orb.three {
+      left: 34%;
+      bottom: -190px;
+      background: var(--c);
+      animation-delay: -8s;
     }
 
-    ul, ol {
-      padding-left: 22px;
-      color: var(--muted);
-      line-height: 1.7;
+    @keyframes orbMove {
+      from {
+        transform: translate3d(0,0,0) scale(1);
+      }
+      to {
+        transform: translate3d(55px,-80px,0) scale(1.16);
+      }
     }
 
-    p {
-      color: var(--muted);
-      line-height: 1.72;
+    .app {
+      display: grid;
+      grid-template-columns: 292px 1fr;
+      min-height: 100vh;
     }
 
-    h1, h2, h3 {
-      line-height: 1.15;
-    }
-
-    .container {
-      width: min(1180px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    .header {
+    aside {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(2, 4, 14, 0.62);
-      border-bottom: 1px solid rgba(0,234,255,0.11);
+      height: 100vh;
+      padding: 22px;
+      background: rgba(5,8,22,.74);
+      backdrop-filter: var(--blur);
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+      z-index: 20;
     }
 
-    .nav {
-      min-height: 76px;
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 1000;
-      letter-spacing: 0.2px;
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0 7%, transparent 8%),
+        radial-gradient(circle at 23% 32%, var(--a) 0 8%, transparent 9%),
+        radial-gradient(circle at 76% 28%, var(--c) 0 8%, transparent 9%),
+        radial-gradient(circle at 50% 78%, var(--b) 0 8%, transparent 9%),
+        linear-gradient(135deg, rgba(0,234,255,.25), rgba(137,92,255,.32));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.18);
+      animation: logoFloat 3.4s ease-in-out infinite;
     }
 
-    .logo-mark {
-      width: 42px;
-      height: 42px;
+    .logo::before,
+    .logo::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 28px;
+      height: 2px;
+      background: rgba(255,255,255,.75);
+      transform: rotate(30deg);
+      box-shadow: 0 0 10px var(--a);
+    }
+
+    .logo::after {
+      transform: rotate(-34deg);
+    }
+
+    @keyframes logoFloat {
+      50% {
+        transform: translateY(-4px) rotate(-2deg);
+        filter: brightness(1.2);
+      }
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .nav-title {
+      margin: 22px 0 10px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .nav {
+      display: grid;
+      gap: 10px;
+    }
+
+    .nav button,
+    .btn,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
       border-radius: 16px;
+      padding: 13px 14px;
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      text-align: left;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      border-color: color-mix(in srgb, var(--a) 70%, white);
+      background:
+        linear-gradient(135deg, rgba(0,234,255,.16), rgba(137,92,255,.14));
+      box-shadow: 0 0 26px rgba(0,234,255,.14);
+      transform: translateX(4px);
+    }
+
+    .theme-panel {
+      display: grid;
+      gap: 10px;
+    }
+
+    .theme-switch {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .theme-switch::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.5), transparent);
+      animation: themeSpin 4s linear infinite;
+      opacity: .6;
+    }
+
+    .theme-switch::after {
+      content: attr(data-name);
+      position: absolute;
+      inset: 2px;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 30% 25%, white, var(--cyan) 35%, var(--pink));
-      box-shadow: 0 0 28px rgba(0,234,255,0.32);
-      color: #001018;
-      font-size: 22px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-weight: 850;
-      padding: 9px 11px;
-      border-radius: 999px;
-      transition: 0.2s;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
+      border-radius: 16px;
       color: white;
-      background: rgba(0,234,255,0.09);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      background: var(--grad);
+      text-shadow: 0 0 10px rgba(0,0,0,.5);
     }
 
-    .hero {
-      padding: 74px 0 40px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 34px;
+    .theme-switch:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    @keyframes themeSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    main {
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .badge {
+    .search {
+      flex: 1;
+      max-width: 650px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      outline: none;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: var(--blur);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--a);
+      box-shadow: 0 0 24px rgba(0,234,255,.15);
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--cyan);
-      border: 1px solid rgba(0,234,255,0.25);
-      background: rgba(0,234,255,0.07);
-      padding: 8px 12px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      font-weight: 900;
-      margin-bottom: 18px;
+      color: var(--muted);
+      background: rgba(255,255,255,.07);
+      font-size: 13px;
+      white-space: nowrap;
     }
 
-    h1 {
-      font-size: clamp(40px, 7vw, 84px);
-      letter-spacing: -2px;
-      margin-bottom: 18px;
+    .page {
+      display: none;
+      animation: pageIn .35s ease;
     }
 
-    .gradient {
-      background: linear-gradient(90deg, var(--cyan), var(--green), var(--yellow), var(--pink));
-      -webkit-background-clip: text;
-      background-clip: text;
+    .page.active {
+      display: block;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(.995);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,.105), rgba(255,255,255,.045));
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--blur);
+      overflow: hidden;
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 0 35%, rgba(255,255,255,.13) 50%, transparent 65% 100%);
+      transform: translateX(-120%);
+      animation: shine 7s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      20%, 100% {
+        transform: translateX(120%);
+      }
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      margin-bottom: 14px;
+      color: var(--a);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .title {
+      margin-bottom: 18px;
+      font-size: clamp(36px, 5vw, 72px);
+      line-height: .95;
+      letter-spacing: -.055em;
+    }
+
+    .gradient-text {
       color: transparent;
+      background: linear-gradient(90deg, var(--a), var(--c), var(--b));
+      -webkit-background-clip: text;
+      filter: drop-shadow(0 0 16px rgba(0,234,255,.18));
     }
 
     .lead {
-      font-size: 18px;
-      max-width: 720px;
+      max-width: 760px;
+      color: #c9d7e7;
+      font-size: 17px;
+      line-height: 1.7;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
+
+    .btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 18px;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--a), var(--b));
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      filter: brightness(1.15);
+    }
+
+    .btn.ghost {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      box-shadow: none;
+    }
+
+    .hero-art {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      padding: 30px;
+    }
+
+    .big-molecule {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      animation: moleculeFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes moleculeFloat {
+      50% {
+        transform: translateY(-12px) rotate(2deg);
+      }
+    }
+
+    .mol-core,
+    .mol-node {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: 900;
+      border: 2px solid rgba(255,255,255,.22);
+      box-shadow: 0 0 28px currentColor;
+    }
+
+    .mol-core {
+      left: 102px;
+      top: 102px;
+      width: 106px;
+      height: 106px;
+      color: var(--a);
+      background: radial-gradient(circle at 35% 30%, white, var(--a) 22%, rgba(0,80,120,.8));
+      font-size: 34px;
+    }
+
+    .mol-node {
+      width: 68px;
+      height: 68px;
+      background: rgba(255,255,255,.09);
+      backdrop-filter: blur(12px);
+      font-size: 22px;
+    }
+
+    .mol-node.n1 {
+      left: 28px;
+      top: 36px;
+      color: var(--c);
+    }
+
+    .mol-node.n2 {
+      right: 22px;
+      top: 52px;
+      color: var(--b);
+    }
+
+    .mol-node.n3 {
+      left: 32px;
+      bottom: 42px;
+      color: var(--warn);
+    }
+
+    .mol-node.n4 {
+      right: 40px;
+      bottom: 26px;
+      color: var(--danger);
+    }
+
+    .bond {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 145px;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(255,255,255,.12), currentColor, rgba(255,255,255,.12));
+      transform-origin: left center;
+      color: var(--a);
+      box-shadow: 0 0 16px currentColor;
+    }
+
+    .bond.b1 { transform: rotate(220deg); }
+    .bond.b2 { transform: rotate(322deg); }
+    .bond.b3 { transform: rotate(140deg); }
+    .bond.b4 { transform: rotate(42deg); }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 28px;
+      gap: 14px;
+      margin-top: 22px;
     }
 
     .stat {
-      padding: 18px;
+      padding: 20px;
       border-radius: 22px;
-      background: var(--card);
-      border: 1px solid rgba(0,234,255,0.13);
-      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.07);
     }
 
     .stat b {
-      display: block;
+      color: var(--a);
       font-size: 30px;
-      color: var(--cyan);
     }
 
     .stat span {
+      display: block;
+      margin-top: 4px;
       color: var(--muted);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .hero-card {
-      min-height: 420px;
-      border-radius: 36px;
-      background:
-        radial-gradient(circle at 50% 30%, rgba(0,234,255,0.22), transparent 34%),
-        linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.045));
-      border: 1px solid rgba(0,234,255,0.18);
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border-radius: 28px;
-      border: 1px solid rgba(255,255,255,0.10);
-    }
-
-    .atom {
-      position: relative;
-      width: 270px;
-      height: 270px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      filter: drop-shadow(0 0 22px rgba(0,234,255,0.35));
-    }
-
-    .nucleus {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      background: radial-gradient(circle, white, var(--cyan) 35%, var(--pink));
-      box-shadow: 0 0 44px rgba(0,234,255,0.55);
-      z-index: 2;
-    }
-
-    .orbit {
-      position: absolute;
-      inset: 28px;
-      border: 2px solid rgba(0,234,255,0.34);
-      border-radius: 50%;
-      animation: spin 7s linear infinite;
-    }
-
-    .orbit:nth-child(2) {
-      transform: rotate(60deg);
-      animation-duration: 10s;
-      border-color: rgba(255,43,214,0.30);
-    }
-
-    .orbit:nth-child(3) {
-      transform: rotate(120deg);
-      animation-duration: 13s;
-      border-color: rgba(44,255,154,0.30);
-    }
-
-    .orbit::after {
-      content: "";
-      position: absolute;
-      top: 20px;
-      left: 38px;
-      width: 16px;
-      height: 16px;
-      background: var(--yellow);
-      border-radius: 50%;
-      box-shadow: 0 0 16px var(--yellow);
-    }
-
-    @keyframes spin {
-      to { rotate: 360deg; }
-    }
-
-    .section {
-      padding: 38px 0;
-      opacity: 0;
-      transform: translateY(18px);
-      transition: 0.6s;
-    }
-
-    .section.visible {
-      opacity: 1;
-      transform: translateY(0);
+      font-size: 13px;
     }
 
     .section-head {
       display: flex;
-      align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 18px;
+      align-items: end;
+      gap: 14px;
+      margin: 8px 0 18px;
     }
 
-    .section h2 {
-      font-size: clamp(30px, 4vw, 48px);
-      margin-bottom: 8px;
-      letter-spacing: -1px;
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -.04em;
     }
 
-    .chip {
-      white-space: nowrap;
-      color: var(--yellow);
-      border: 1px solid rgba(255,230,109,0.25);
-      background: rgba(255,230,109,0.08);
-      padding: 9px 12px;
-      border-radius: 999px;
-      font-weight: 950;
-    }
-
-    .card {
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid rgba(0,234,255,0.13);
-      box-shadow: var(--shadow);
-      padding: 22px;
-      overflow: hidden;
-    }
-
-    .card h3 {
-      font-size: 24px;
-      margin-bottom: 10px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 14px 0 18px;
-    }
-
-    .tabs button.active,
-    .game-tab.active {
-      background: linear-gradient(135deg, rgba(0,234,255,0.32), rgba(255,43,214,0.22));
-      border-color: rgba(0,234,255,0.62);
-    }
-
-    .result {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(0,0,0,0.24);
-      border: 1px solid rgba(255,255,255,0.10);
+    .section-head p {
+      max-width: 730px;
       color: var(--muted);
       line-height: 1.6;
     }
 
-    .good { color: var(--green); font-weight: 950; }
-    .bad { color: var(--red); font-weight: 950; }
-    .cyan { color: var(--cyan); font-weight: 950; }
-    .yellow { color: var(--yellow); font-weight: 950; }
-    .pink { color: var(--pink); font-weight: 950; }
-    .formula {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .theory-card {
-      margin-bottom: 18px;
-    }
-
-    .theory-content {
+    .grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
-      align-items: stretch;
     }
 
-    .svg-wrap {
+    .card {
+      position: relative;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255,255,255,.07);
+      backdrop-filter: var(--blur);
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--a) 60%, white);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
       display: grid;
       place-items: center;
-      min-height: 260px;
+      margin-bottom: 13px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(0,234,255,.22), rgba(137,92,255,.17));
+      font-size: 27px;
     }
 
-    .loader {
-      text-align: center;
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .card p {
       color: var(--muted);
-      padding: 28px;
-      border-radius: 22px;
-      border: 1px dashed rgba(0,234,255,0.20);
-      background: rgba(0,0,0,0.16);
-      margin: 16px 0 40px;
+      line-height: 1.6;
+      font-size: 14px;
     }
 
-    .quiz-options {
-      display: grid;
-      gap: 10px;
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 14px;
     }
 
-    .quiz-options button {
-      border-radius: 16px;
-      text-align: left;
-      justify-content: flex-start;
-      background: rgba(255,255,255,0.07);
+    .tag {
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #d9f5ff;
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
     }
 
-    .quiz-options button.correct {
-      background: rgba(44,255,154,0.20);
-      border-color: rgba(44,255,154,0.65);
+    .module-number {
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      color: rgba(255,255,255,.11);
+      font-size: 45px;
+      font-weight: 1000;
     }
 
-    .quiz-options button.wrong {
-      background: rgba(255,77,109,0.20);
-      border-color: rgba(255,77,109,0.65);
+    .practice-visual {
+      height: 142px;
+      margin: 14px 0;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 22% 30%, rgba(0,234,255,.18), transparent 25%),
+        radial-gradient(circle at 78% 68%, rgba(137,92,255,.18), transparent 25%),
+        rgba(255,255,255,.04);
+      overflow: hidden;
     }
 
-    .panel {
-      display: none;
+    .practice-visual svg {
+      width: 100%;
+      max-width: 260px;
+      height: 130px;
+      filter: drop-shadow(0 0 12px rgba(0,234,255,.3));
     }
 
-    .panel.active {
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px,1fr));
+      gap: 16px;
+    }
+
+    .calc {
+      padding: 20px;
+    }
+
+    .calc label {
       display: block;
+      margin: 12px 0 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .result {
+      min-height: 50px;
+      margin-top: 12px;
+      padding: 13px;
+      border: 1px solid rgba(0,234,255,.18);
+      border-radius: 16px;
+      color: #e8fbff;
+      background: rgba(0,234,255,.08);
+      line-height: 1.5;
+    }
+
+    .periodic-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .periodic {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+    }
+
+    .el {
+      min-height: 82px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .el:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: var(--a);
+      box-shadow: 0 0 24px rgba(0,234,255,.18);
+    }
+
+    .el .z {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .el .sym {
+      margin-top: 4px;
+      font-size: 25px;
+      font-weight: 1000;
+    }
+
+    .el .name {
+      color: var(--muted);
+      font-size: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .metal {
+      background: linear-gradient(135deg, rgba(0,234,255,.10), rgba(255,255,255,.04));
+    }
+
+    .nonmetal {
+      background: linear-gradient(135deg, rgba(0,255,157,.11), rgba(255,255,255,.04));
+    }
+
+    .gas {
+      background: linear-gradient(135deg, rgba(255,209,102,.13), rgba(255,255,255,.04));
+    }
+
+    .radio {
+      background: linear-gradient(135deg, rgba(255,61,129,.15), rgba(255,255,255,.04));
+    }
+
+    .test-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+    }
+
+    .question-box {
+      padding: 24px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .answer {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.07);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .answer:hover {
+      transform: translateX(4px);
+      border-color: var(--a);
+    }
+
+    .answer.correct {
+      border-color: var(--good);
+      background: rgba(0,255,157,.17);
+    }
+
+    .answer.wrong {
+      border-color: var(--danger);
+      background: rgba(255,61,129,.17);
+    }
+
+    .game-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .game-box {
+      min-height: 420px;
+      padding: 22px;
     }
 
     .memory-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
       gap: 10px;
-      margin-top: 12px;
+      max-width: 470px;
     }
 
-    .mem-card {
-      min-height: 82px;
+    .mem {
+      height: 78px;
       display: grid;
       place-items: center;
-      font-weight: 1000;
-      font-size: 20px;
+      border: 1px solid var(--line);
       border-radius: 18px;
-      background: rgba(0,234,255,0.08);
-      border: 1px solid rgba(0,234,255,0.16);
+      background: linear-gradient(135deg, rgba(0,234,255,.12), rgba(137,92,255,.12));
       cursor: pointer;
       user-select: none;
+      font-size: 24px;
+      font-weight: 1000;
     }
 
-    .mem-card.open {
-      background: rgba(44,255,154,0.14);
-      border-color: rgba(44,255,154,0.45);
+    .mem.closed {
+      color: transparent;
     }
 
-    .sort-zone {
-      min-height: 140px;
+    .mem.closed::after {
+      content: "◇";
+      color: var(--a);
+      filter: drop-shadow(0 0 10px var(--a));
+    }
+
+    .runner {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      height: 260px;
+      border: 1px solid var(--line);
       border-radius: 22px;
-      border: 1px dashed rgba(255,255,255,0.22);
-      padding: 14px;
-      background: rgba(0,0,0,0.16);
+      background:
+        linear-gradient(rgba(255,255,255,.05), rgba(255,255,255,.02)),
+        repeating-linear-gradient(90deg, rgba(0,234,255,.08) 0 2px, transparent 2px 60px);
+      overflow: hidden;
     }
 
-    .compound {
-      display: inline-flex;
-      padding: 9px 12px;
-      margin: 6px;
-      border-radius: 999px;
-      background: rgba(0,234,255,0.10);
-      border: 1px solid rgba(0,234,255,0.22);
-      font-weight: 950;
-      cursor: grab;
-    }
-
-    .float-chem {
+    .runner-player,
+    .runner-item {
       position: absolute;
       display: grid;
       place-items: center;
+      border-radius: 50%;
+      font-size: 26px;
+    }
+
+    .runner-player {
+      left: 40px;
+      bottom: 28px;
       width: 54px;
       height: 54px;
-      border-radius: 20px;
-      color: white;
-      background: rgba(255,255,255,0.025);
-      border: 1px solid rgba(0, 234, 255, 0.11);
-      box-shadow: 0 0 18px rgba(0, 234, 255, 0.08);
-      backdrop-filter: blur(4px);
-      font-size: 24px;
-      animation: flyChem linear infinite;
-      opacity: 0.18;
-      filter: blur(0.2px);
-      pointer-events: none;
-      z-index: -1;
+      border: 1px solid var(--a);
+      background: rgba(0,234,255,.18);
+      box-shadow: 0 0 25px rgba(0,234,255,.32);
     }
 
-    @keyframes flyChem {
-      from {
-        transform: translateY(110vh) rotate(0deg);
-      }
+    .runner-item {
+      right: -60px;
+      width: 46px;
+      height: 46px;
+      animation: itemMove 3s linear forwards;
+    }
+
+    @keyframes itemMove {
       to {
-        transform: translateY(-140px) rotate(360deg);
+        right: 105%;
       }
     }
 
-    .flask-game-wrap {
+    .flask-lab {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 390px 1fr;
       gap: 18px;
-    }
-
-    .reagent-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .reagent {
-      padding: 11px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(0,234,255,0.25);
-      background: rgba(0,234,255,0.08);
-      font-weight: 900;
-      cursor: pointer;
-      transition: 0.22s;
-    }
-
-    .reagent:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 18px rgba(0,234,255,0.22);
+      align-items: stretch;
     }
 
     .flask-stage {
-      position: relative;
-      min-height: 380px;
+      min-height: 590px;
       display: grid;
       place-items: center;
-      overflow: hidden;
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(0,234,255,0.12), transparent 34%),
-        rgba(0,0,0,0.25);
-      border: 1px solid rgba(0,234,255,0.16);
-    }
-
-    .big-flask {
       position: relative;
-      width: 180px;
-      height: 245px;
-      border: 4px solid rgba(0,234,255,0.65);
+    }
+
+    .flask-hint {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 16px;
+      padding: 12px;
+      border: 1px dashed rgba(255,255,255,.22);
+      border-radius: 16px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .flask {
+      position: relative;
+      width: 240px;
+      height: 350px;
+      border: 4px solid rgba(225,250,255,.76);
       border-top: 0;
-      border-radius: 0 0 55px 55px;
-      box-shadow:
-        inset 0 -30px 55px rgba(0,234,255,0.12),
-        0 0 35px rgba(0,234,255,0.18);
+      border-radius: 22px 22px 94px 94px;
+      box-shadow: inset 0 0 30px rgba(255,255,255,.12), 0 0 52px rgba(0,234,255,.22);
+      overflow: hidden;
+      transition: .25s;
     }
 
-    .big-flask::before {
+    .flask.drag-over {
+      transform: scale(1.04);
+      box-shadow: 0 0 80px rgba(0,255,157,.38);
+    }
+
+    .flask::before {
       content: "";
       position: absolute;
-      left: 54px;
-      top: -78px;
-      width: 64px;
-      height: 82px;
-      border: 4px solid rgba(0,234,255,0.65);
+      left: 76px;
+      top: -98px;
+      width: 80px;
+      height: 118px;
+      border: 4px solid rgba(225,250,255,.76);
       border-bottom: 0;
-      border-radius: 22px 22px 0 0;
+      border-radius: 18px 18px 0 0;
+      background: rgba(255,255,255,.03);
     }
 
-    .big-flask::after {
+    .liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 52%;
+      background: linear-gradient(180deg, rgba(0,234,255,.72), rgba(0,95,255,.68));
+      box-shadow: inset 0 20px 30px rgba(255,255,255,.14), 0 -10px 25px rgba(0,234,255,.25);
+      transition: 1s;
+    }
+
+    .liquid::before {
       content: "";
       position: absolute;
-      left: 28px;
-      right: 28px;
-      bottom: 18px;
-      height: 78px;
-      border-radius: 0 0 44px 44px;
-      background: linear-gradient(180deg, rgba(0,234,255,0.28), rgba(44,255,154,0.20));
-      transition: 0.4s;
-    }
-
-    .flask-liquid-blue::after {
-      background: linear-gradient(180deg, rgba(0,234,255,0.42), rgba(0,100,255,0.30));
-    }
-
-    .flask-liquid-white::after {
-      background: linear-gradient(180deg, rgba(255,255,255,0.78), rgba(210,240,255,0.34));
-    }
-
-    .flask-liquid-brown::after {
-      background: linear-gradient(180deg, rgba(160,92,35,0.76), rgba(89,45,20,0.45));
-    }
-
-    .flask-liquid-green::after {
-      background: linear-gradient(180deg, rgba(44,255,154,0.58), rgba(0,130,80,0.35));
-    }
-
-    .flask-bubble {
-      position: absolute;
-      bottom: 85px;
+      left: -20%;
+      top: -18px;
+      width: 140%;
+      height: 38px;
       border-radius: 50%;
-      background: white;
-      box-shadow: 0 0 12px white;
-      animation: gasBubble 1.4s ease-out forwards;
+      background: rgba(185,255,255,.35);
+      animation: wave 3s ease-in-out infinite;
     }
 
-    @keyframes gasBubble {
-      from {
-        transform: translateY(0) scale(0.5);
-        opacity: 0.9;
+    @keyframes wave {
+      50% {
+        transform: translateX(18px) scaleY(.85);
       }
+    }
+
+    .inside-reagents {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .inside-pill {
+      padding: 4px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(0,0,0,.24);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .bubble,
+    .precip,
+    .smoke,
+    .spark,
+    .crystal {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .bubble {
+      bottom: 30px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.65);
+      animation: bubbleUp 2.2s linear forwards;
+    }
+
+    @keyframes bubbleUp {
       to {
-        transform: translateY(-170px) scale(1.4);
+        transform: translateY(-270px) scale(.25);
         opacity: 0;
       }
     }
 
-    .precipitate-dot {
-      position: absolute;
-      bottom: 45px;
-      width: 10px;
-      height: 10px;
+    .precip {
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      animation: precipitateFall 1s ease-in forwards;
+      animation: fall 1.8s ease-in forwards;
     }
 
-    @keyframes precipitateFall {
+    @keyframes fall {
       from {
-        transform: translateY(-95px);
-        opacity: 0.2;
+        transform: translateY(-80px);
+        opacity: 0;
       }
-      to {
-        transform: translateY(0);
+      20% {
         opacity: 1;
       }
+      to {
+        transform: translateY(220px);
+        opacity: .9;
+      }
     }
 
-    .flash-reaction {
-      animation: flashReaction 0.45s ease;
-    }
-
-    @keyframes flashReaction {
-      0% { filter: brightness(1); }
-      50% { filter: brightness(1.9); }
-      100% { filter: brightness(1); }
-    }
-
-    .runner-box {
-      height: 240px;
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      background: rgba(0,0,0,0.24);
-      border: 1px solid rgba(0,234,255,0.16);
-      margin-top: 12px;
-    }
-
-    .runner-player {
-      position: absolute;
-      left: 34px;
-      bottom: 28px;
+    .smoke {
+      bottom: 305px;
       width: 42px;
       height: 42px;
+      border-radius: 50%;
+      background: rgba(220,230,255,.25);
+      filter: blur(5px);
+      animation: smokeUp 2.4s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      to {
+        transform: translateY(-150px) scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    .spark {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      box-shadow: 0 0 18px var(--warn);
+      animation: spark 800ms ease-out forwards;
+    }
+
+    @keyframes spark {
+      to {
+        transform: translate(var(--x), var(--y)) scale(.2);
+        opacity: 0;
+      }
+    }
+
+    .crystal {
+      width: 13px;
+      height: 13px;
+      background: var(--c);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      box-shadow: 0 0 14px var(--c);
+      animation: crystalGrow 1.8s ease-out forwards;
+    }
+
+    @keyframes crystalGrow {
+      from {
+        transform: scale(.1) rotate(0deg);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1.25) rotate(180deg);
+        opacity: .95;
+      }
+    }
+
+    .flash {
+      animation: flash 650ms ease-out;
+    }
+
+    @keyframes flash {
+      20% {
+        filter: brightness(3);
+        box-shadow: 0 0 125px var(--warn);
+      }
+    }
+
+    .glow {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      to {
+        filter: brightness(1.7);
+        box-shadow: 0 0 82px var(--c);
+      }
+    }
+
+    .reagent-bank {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .reagent {
+      padding: 12px 10px;
+      border: 1px solid var(--line);
       border-radius: 16px;
-      background: var(--cyan);
-      box-shadow: 0 0 20px var(--cyan);
+      color: var(--text);
+      background: rgba(255,255,255,.075);
+      cursor: grab;
+      font-weight: 900;
+      text-align: center;
+      transition: .2s;
+      user-select: none;
     }
 
-    .runner-obstacle {
-      position: absolute;
-      right: -50px;
-      bottom: 28px;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--red);
-      animation: obstacleMove 1.8s linear infinite;
+    .reagent:hover {
+      transform: translateY(-3px);
+      border-color: var(--a);
+      box-shadow: 0 0 22px rgba(0,234,255,.15);
     }
 
-    .runner-player.jump {
-      animation: jump 0.55s ease;
+    .reagent:active {
+      cursor: grabbing;
     }
 
-    @keyframes obstacleMove {
-      from { right: -50px; }
-      to { right: 105%; }
+    .mix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
     }
 
-    @keyframes jump {
-      0%,100% { bottom: 28px; }
-      50% { bottom: 128px; }
+    .help-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
     }
 
-    .footer {
-      margin-top: 36px;
-      padding: 42px 0 58px;
-      border-top: 1px solid rgba(0,234,255,0.13);
+    .chat {
+      height: 510px;
+      display: flex;
+      flex-direction: column;
     }
 
-    @media (max-width: 950px) {
-      .hero,
-      .theory-content,
-      .grid-2,
-      .grid-3,
-      .flask-game-wrap {
+    .messages {
+      flex: 1;
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: #eaf8ff;
+      line-height: 1.55;
+    }
+
+    .msg.system {
+      justify-self: start;
+      background: rgba(0,234,255,.10);
+    }
+
+    .msg.user {
+      justify-self: end;
+      background: rgba(137,92,255,.16);
+    }
+
+    .chat-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    dialog {
+      width: calc(100% - 30px);
+      max-width: 760px;
+      padding: 0;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(5,8,22,.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: var(--blur);
+    }
+
+    dialog::backdrop {
+      background: rgba(0,0,0,.68);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body h3 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .modal-body p,
+    .modal-body li {
+      color: #c9d7e7;
+      line-height: 1.7;
+    }
+
+    .modal-body ul {
+      margin-top: 10px;
+      margin-left: 18px;
+    }
+
+    .close {
+      float: right;
+      margin: 16px;
+    }
+
+    @media (max-width: 1080px) {
+      .app {
         grid-template-columns: 1fr;
       }
 
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .section-head {
-        align-items: flex-start;
-        flex-direction: column;
+      aside {
+        position: relative;
+        height: auto;
       }
 
       .nav {
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 14px 0;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       }
 
-      .nav-links {
-        justify-content: flex-start;
+      .hero,
+      .two-col,
+      .test-layout,
+      .flask-lab,
+      .help-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 650px) {
+      main {
+        padding: 16px;
+      }
+
+      .topbar,
+      .section-head {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
       .stats {
         grid-template-columns: 1fr;
       }
 
-      .memory-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .periodic-toolbar {
+        grid-template-columns: 1fr;
       }
 
-      h1 {
-        letter-spacing: -1px;
+      .chat-form {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 
-<body class="bg-space">
-  <div id="flyingLayer"></div>
+<body>
+  <div class="chem-fly-layer" id="chemFlyLayer"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
 
-  <header class="header">
-    <nav class="nav container">
-      <a href="#" class="logo">
-        <span class="logo-mark">⚗</span>
-        <span>Хімія 9 клас — Мороховець Ярослав</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#theory">Теорія</a>
-        <a href="#quiz">Тести</a>
-        <a href="#games">Ігри</a>
-        <a href="#calculator">Розрахунки</a>
-        <a href="#backgrounds">Фон</a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero container visible">
-      <div>
-        <div class="badge">⚗ Хімія 9 клас Мороховець Ярослав</div>
-
-        <h1>
-          Інтерактивний навчальний проєкт
-          <span class="gradient">з хімії для 9 класу</span>
-        </h1>
-
-        <p class="lead">
-          Цей сайт створено як сучасний навчальний проєкт з хімії:
-          з теорією, прикладами, тестами, розрахунками, візуалізаціями
-          та інтерактивними іграми. Мета — не просто запам’ятати формули,
-          а зрозуміти, як речовини взаємодіють між собою.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#theory"><button>Почати навчання</button></a>
-          <a href="#games"><button>Відкрити ігри</button></a>
-          <a href="#quiz"><button>Пройти тест</button></a>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><b>35</b><span>теоретичних модулів</span></div>
-          <div class="stat"><b>45</b><span>тестових питань</span></div>
-          <div class="stat"><b>6</b><span>інтерактивних ігор</span></div>
-          <div class="stat"><b>4</b><span>режими фону</span></div>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <div class="atom">
-          <div class="orbit"></div>
-          <div class="orbit"></div>
-          <div class="orbit"></div>
-          <div class="nucleus"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="backgrounds" class="section container visible">
-      <div class="section-head">
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="logo" title="Хімія 9 клас"></div>
         <div>
-          <h2>Режими оформлення</h2>
-          <p>
-            Обери один із чотирьох фонів. Елементи на задньому плані зроблені м’якими,
-            щоб не заважати читанню теорії та тестів.
-          </p>
-        </div>
-        <span class="chip">🎨 4 режими</span>
-      </div>
-
-      <div class="tabs" id="bgTabs">
-        <button onclick="setBg('bg-space', this)">🌌 Космічна хімія</button>
-        <button onclick="setBg('bg-toxic', this)">🧪 Зелений реактор</button>
-        <button onclick="setBg('bg-plasma', this)">🔥 Плазмова реакція</button>
-        <button onclick="setBg('bg-paper', this)">📘 Темний конспект</button>
-      </div>
-    </section>
-
-    <section id="theory" class="section container visible">
-      <div class="section-head">
-        <div>
-          <h2>Теоретичні модулі</h2>
-          <p>
-            Курс складається з 35 логічних частин: від будови атома до реакцій,
-            електролітів, розрахунків та підсумкового повторення.
-          </p>
-        </div>
-        <span class="chip">35 модулів</span>
-      </div>
-
-      <div id="theoryRoot"></div>
-      <div id="loader" class="loader">Прокрути нижче — завантажаться теоретичні модулі. Максимум: 35.</div>
-      <div id="sentinel"></div>
-    </section>
-
-    <section id="quiz" class="section container visible">
-      <div class="section-head">
-        <div>
-          <h2>Тести</h2>
-          <p>
-            Обери складність. У кожному режимі — рівно 15 питань.
-          </p>
-        </div>
-        <span class="chip">15 + 15 + 15</span>
-      </div>
-
-      <div class="card">
-        <div class="tabs">
-          <button onclick="startQuiz('easy')">Легкий рівень</button>
-          <button onclick="startQuiz('medium')">Середній рівень</button>
-          <button onclick="startQuiz('hard')">Складний рівень</button>
-        </div>
-
-        <div id="quizBox" class="result">
-          Натисни на рівень складності, щоб почати тест.
-        </div>
-      </div>
-    </section>
-
-    <section id="calculator" class="section container visible">
-      <div class="section-head">
-        <div>
-          <h2>Хімічні розрахунки</h2>
-          <p>
-            Міні-калькулятор для кількості речовини, маси та молярної маси.
-          </p>
-        </div>
-        <span class="chip">n = m / M</span>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>Кількість речовини</h3>
-          <p>Формула: <span class="formula">n = m / M</span></p>
-          <label>Маса m, г</label>
-          <input id="calcMass" type="number" placeholder="Наприклад 18">
-          <label>Молярна маса M, г/моль</label>
-          <input id="calcMolar" type="number" placeholder="Наприклад 18">
-          <button style="margin-top:12px;" onclick="calcN()">Обчислити</button>
-          <div id="calcResult" class="result">Результат з’явиться тут.</div>
-        </div>
-
-        <div class="card">
-          <h3>Молярний об’єм газів</h3>
-          <p>За нормальних умов: <span class="formula">Vm = 22,4 л/моль</span></p>
-          <label>Об’єм газу V, л</label>
-          <input id="gasV" type="number" placeholder="Наприклад 44.8">
-          <button style="margin-top:12px;" onclick="calcGas()">Обчислити n</button>
-          <div id="gasResult" class="result">Результат з’явиться тут.</div>
-        </div>
-
-        <div class="card">
-          <h3>Масова частка</h3>
-          <p>Формула: <span class="formula">w = m(реч.) / m(розч.) · 100%</span></p>
-          <label>Маса речовини, г</label>
-          <input id="partMass" type="number" placeholder="Наприклад 10">
-          <label>Маса розчину, г</label>
-          <input id="solutionMass" type="number" placeholder="Наприклад 200">
-          <button style="margin-top:12px;" onclick="calcPart()">Обчислити</button>
-          <div id="partResult" class="result">Результат з’явиться тут.</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="games" class="section container visible">
-      <div class="section-head">
-        <div>
-          <h2>Інтерактивні ігри</h2>
-          <p>
-            Закріпи матеріал через короткі ігри: елементи, пам’ять, рівняння,
-            pH, класи сполук і реакції в колбі.
-          </p>
-        </div>
-        <span class="chip">6 ігор</span>
-      </div>
-
-      <div class="tabs" id="gameTabs">
-        <button class="game-tab active" data-panel="elementGame">1. Вгадай елемент</button>
-        <button class="game-tab" data-panel="memoryGame">2. Хімічна пам’ять</button>
-        <button class="game-tab" data-panel="balanceGame">3. Рівняння</button>
-        <button class="game-tab" data-panel="phGame">4. pH-середовище</button>
-        <button class="game-tab" data-panel="sortGame">5. Класи сполук</button>
-        <button class="game-tab" data-panel="flaskGame">6. Колба реакцій</button>
-        <button class="game-tab" data-panel="runnerGame">Бонус: Реагент-раннер</button>
-      </div>
-
-      <div id="elementGame" class="panel active">
-        <div class="card">
-          <h3>Вгадай хімічний елемент</h3>
-          <p>За підказкою впиши символ елемента.</p>
-          <div id="elementHint" class="result"></div>
-          <input id="elementAnswer" placeholder="Наприклад: O">
-          <button style="margin-top:12px;" onclick="checkElement()">Перевірити</button>
-          <button style="margin-top:12px;" onclick="newElement()">Нове завдання</button>
-          <div id="elementResult" class="result">Очікую відповідь.</div>
+          <h1>Хімія 9 клас</h1>
+          <p>Мороховець Ярослав</p>
         </div>
       </div>
 
-      <div id="memoryGame" class="panel">
-        <div class="card">
-          <h3>Хімічна пам’ять</h3>
-          <p>Знайди пари: назва речовини та її формула.</p>
-          <button onclick="startMemory()">Перезапустити</button>
-          <div id="memoryGrid" class="memory-grid"></div>
-          <div id="memoryResult" class="result">Відкрий дві картки.</div>
-        </div>
+      <div class="nav-title">Навігація</div>
+      <div class="nav">
+        <button class="active" data-page="home">Головна</button>
+        <button data-page="modules">35 модулів</button>
+        <button data-page="practice">Практика</button>
+        <button data-page="periodic">Періодична система</button>
+        <button data-page="calculators">Калькулятори</button>
+        <button data-page="tests">Тести</button>
+        <button data-page="games">Ігри</button>
+        <button data-page="flask">Колба реакції</button>
+        <button data-page="helper">Довідник</button>
       </div>
 
-      <div id="balanceGame" class="panel">
-        <div class="card">
-          <h3>Урівняй рівняння</h3>
-          <p>Впиши правильний коефіцієнт, який пропущено.</p>
-          <div id="balanceTask" class="result"></div>
-          <input id="balanceInput" type="number" placeholder="Введи число">
-          <button style="margin-top:12px;" onclick="checkBalance()">Перевірити</button>
-          <button style="margin-top:12px;" onclick="newBalance()">Нове рівняння</button>
-          <div id="balanceResult" class="result">Очікую відповідь.</div>
-        </div>
+      <div class="nav-title">Кольори сайту</div>
+      <div class="theme-panel">
+        <button class="theme-switch" data-theme="cyan" data-name="Космос" style="--grad:linear-gradient(135deg,#00eaff,#895cff)"></button>
+        <button class="theme-switch" data-theme="green" data-name="Кислота" style="--grad:linear-gradient(135deg,#00ff9d,#00eaff)"></button>
+        <button class="theme-switch" data-theme="pink" data-name="Плазма" style="--grad:linear-gradient(135deg,#ff3d81,#895cff)"></button>
+        <button class="theme-switch" data-theme="gold" data-name="Вогонь" style="--grad:linear-gradient(135deg,#ffd166,#ff7b00)"></button>
       </div>
 
-      <div id="phGame" class="panel">
-        <div class="card">
-          <h3>pH-середовище</h3>
-          <p>Визнач, яке середовище має показане значення pH.</p>
-          <div id="phTask" class="result"></div>
-          <div class="tabs">
-            <button onclick="checkPh('acid')">Кисле</button>
-            <button onclick="checkPh('neutral')">Нейтральне</button>
-            <button onclick="checkPh('base')">Лужне</button>
-          </div>
-          <button onclick="newPh()">Нове pH</button>
-          <div id="phResult" class="result">Обери відповідь.</div>
+      <div class="nav-title">Режими</div>
+      <div class="grid">
+        <div class="pill">Теорія</div>
+        <div class="pill">Практика</div>
+        <div class="pill">Ігри</div>
+        <div class="pill">Довідка</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="search">
+          <input id="globalSearch" placeholder="Пошук: кислоти, солі, NaCl, ОВР, розчини..." />
         </div>
+        <div class="pill">9 клас</div>
+        <div class="pill">Інтерактивний курс</div>
       </div>
 
-      <div id="sortGame" class="panel">
-        <div class="card">
-          <h3>Класи неорганічних сполук</h3>
-          <p>Обери формулу і натисни клас, до якого вона належить.</p>
-          <div id="sortFormula" class="result"></div>
-          <div class="tabs">
-            <button onclick="checkSort('oxide')">Оксид</button>
-            <button onclick="checkSort('acid')">Кислота</button>
-            <button onclick="checkSort('base')">Основа</button>
-            <button onclick="checkSort('salt')">Сіль</button>
-          </div>
-          <button onclick="newSort()">Нова формула</button>
-          <div id="sortResult" class="result">Обери клас.</div>
-        </div>
-      </div>
-
-      <div id="flaskGame" class="panel">
-        <div class="flask-game-wrap">
-          <div class="card">
-            <h3>Колба реакцій</h3>
-            <p>
-              Обирай речовини й закидай їх у колбу. Якщо комбінація правильна,
-              побачиш осад, газ, зміну кольору або нейтралізацію.
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="glass hero-copy">
+            <div class="eyebrow">Навчальний сайт</div>
+            <h2 class="title">
+              Хімія 9 клас
+              <span class="gradient-text">Мороховець Ярослав</span>
+            </h2>
+            <p class="lead">
+              Великий сучасний сайт для вивчення хімії: теорія, практика, таблиця елементів,
+              хімічні калькулятори, тести, ігри та інтерактивна колба, у яку можна самостійно
+              додавати реагенти й дивитися результат змішування.
             </p>
 
-            <div class="reagent-list" id="reagentList"></div>
-
-            <div style="margin-top:14px;">
-              <button onclick="clearFlask()">Очистити колбу</button>
-              <button onclick="randomReactionHint()">Підказка</button>
+            <div class="hero-actions">
+              <button class="btn" data-jump="modules">Почати навчання</button>
+              <button class="btn ghost" data-jump="practice">Практичні роботи</button>
+              <button class="btn ghost" data-jump="flask">Відкрити колбу</button>
             </div>
 
-            <div id="flaskSelected" class="result">Колба порожня.</div>
-            <div id="flaskResult" class="result">Додай першу речовину.</div>
+            <div class="stats">
+              <div class="stat"><b>35</b><span>модулів</span></div>
+              <div class="stat"><b>118</b><span>елементів</span></div>
+              <div class="stat"><b>45</b><span>питань</span></div>
+              <div class="stat"><b>7+</b><span>ефектів реакцій</span></div>
+            </div>
           </div>
 
-          <div class="card flask-stage" id="flaskStage">
-            <div class="big-flask" id="bigFlask"></div>
+          <div class="glass hero-art">
+            <div class="big-molecule">
+              <div class="bond b1"></div>
+              <div class="bond b2"></div>
+              <div class="bond b3"></div>
+              <div class="bond b4"></div>
+              <div class="mol-core">C</div>
+              <div class="mol-node n1">H</div>
+              <div class="mol-node n2">O</div>
+              <div class="mol-node n3">Na</div>
+              <div class="mol-node n4">Cl</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div id="runnerGame" class="panel">
-        <div class="card">
-          <h3>Бонус: Реагент-раннер</h3>
-          <p>Натискай «Стрибок», щоб уникати небезпечного реагенту.</p>
-          <button onclick="runnerJump()">Стрибок</button>
-          <div id="runnerScore" class="result">Рахунок: 0</div>
-          <div class="runner-box">
-            <div id="runnerPlayer" class="runner-player"></div>
-            <div class="runner-obstacle"></div>
+        <div class="section-head" style="margin-top:24px;">
+          <div>
+            <h2>Що є на сайті</h2>
+            <p>Усе зроблено як один великий інтерактивний навчальний простір для хімії 9 класу.</p>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer container">
-    <h2 style="margin-bottom:12px;">Хімія 9 клас — Мороховець Ярослав</h2>
-    <p>
-      Інтерактивний навчальний проєкт, створений для повторення основних тем
-      шкільного курсу хімії: будови речовини, класів неорганічних сполук,
-      реакцій, розрахунків, електролітів і окисно-відновних процесів.
-    </p>
-    <p style="margin-top:12px;">
-      Завершення курсу — це не кінець навчання, а старт до кращого розуміння
-      хімії в реальному житті.
-    </p>
-  </footer>
+        <div class="grid">
+          <div class="card">
+            <div class="card-icon">H₂O</div>
+            <h3>Теорія</h3>
+            <p>Повна програма 9 класу: розчини, електроліти, кислоти, основи, солі, ОВР, органічні речовини.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">NaCl</div>
+            <h3>Практика</h3>
+            <p>Практичні картки з ілюстраціями, дослідами, рівняннями реакцій та спостереженнями.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">Cu</div>
+            <h3>Ігри</h3>
+            <p>Мініігри для запам’ятовування елементів, середовищ, формул і класів сполук.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">Ag</div>
+            <h3>Колба</h3>
+            <p>Можна запускати готові ефекти або самому закидати речовини в колбу та змішувати.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="modules" class="page">
+        <div class="section-head">
+          <div>
+            <h2>35 модулів теорії</h2>
+            <p>Модулі покривають повну програму хімії 9 класу.</p>
+          </div>
+          <button class="btn ghost" id="openRandomModule">Випадковий модуль</button>
+        </div>
+        <div id="modulesGrid" class="grid"></div>
+      </section>
+
+      <section id="practice" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Практика з ілюстраціями</h2>
+            <p>Картки практичних робіт із візуальними схемами, спостереженнями та результатами реакцій.</p>
+          </div>
+        </div>
+        <div id="practiceGrid" class="grid"></div>
+      </section>
+
+      <section id="periodic" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Періодична система Менделєєва</h2>
+            <p>Інтерактивна таблиця елементів. Натисни на елемент, щоб відкрити коротку картку.</p>
+          </div>
+        </div>
+
+        <div class="periodic-toolbar">
+          <input id="elementSearch" placeholder="Пошук елемента: O, Оксиген, 8..." />
+          <select id="elementFilter">
+            <option value="all">Усі типи</option>
+            <option value="metal">Метали</option>
+            <option value="nonmetal">Неметали</option>
+            <option value="gas">Гази</option>
+            <option value="radio">Радіоактивні / штучні</option>
+          </select>
+        </div>
+
+        <div id="periodicGrid" class="periodic"></div>
+      </section>
+
+      <section id="calculators" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Хімічні калькулятори</h2>
+            <p>Залишені основні розрахунки: молярна маса, кількість речовини, об’єм газу, масова частка.</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="glass calc">
+            <h3>Молярна маса речовини</h3>
+            <label>Формула: H2O, CO2, Ca(OH)2, H2SO4</label>
+            <input id="formulaInput" value="Ca(OH)2" />
+            <button class="btn" id="calcMolar" style="margin-top:12px;">Обчислити</button>
+            <div class="result" id="molarResult"></div>
+          </div>
+
+          <div class="glass calc">
+            <h3>Кількість речовини</h3>
+            <label>Маса речовини, г</label>
+            <input id="massInput" type="number" value="18" />
+            <label>Молярна маса, г/моль</label>
+            <input id="mmInput" type="number" value="18" />
+            <button class="btn" id="calcMoles" style="margin-top:12px;">Обчислити n</button>
+            <div class="result" id="molesResult"></div>
+          </div>
+
+          <div class="glass calc">
+            <h3>Об’єм газу за н.у.</h3>
+            <label>Кількість речовини газу, моль</label>
+            <input id="gasN" type="number" value="2" />
+            <button class="btn" id="calcGas" style="margin-top:12px;">Обчислити V</button>
+            <div class="result" id="gasResult"></div>
+          </div>
+
+          <div class="glass calc">
+            <h3>Масова частка речовини</h3>
+            <label>Маса розчиненої речовини, г</label>
+            <input id="soluteM" type="number" value="10" />
+            <label>Маса розчину, г</label>
+            <input id="solutionM" type="number" value="200" />
+            <button class="btn" id="calcW" style="margin-top:12px;">Обчислити w</button>
+            <div class="result" id="wResult"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tests" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Тести трьох рівнів</h2>
+            <p>Легкий, середній і складний рівні. У кожному рівні — 15 питань.</p>
+          </div>
+        </div>
+
+        <div class="test-layout">
+          <div class="glass card">
+            <h3>Налаштування</h3>
+            <p>Вибери рівень складності та почни тест.</p>
+            <label style="display:block;margin-top:14px;color:var(--muted);">Рівень</label>
+            <select id="testLevel">
+              <option value="easy">Легкий</option>
+              <option value="medium">Середній</option>
+              <option value="hard">Складний</option>
+            </select>
+            <button class="btn" id="startTest" style="margin-top:14px;">Почати тест</button>
+            <div class="result" id="testStats">Тест ще не розпочато.</div>
+          </div>
+
+          <div class="glass question-box">
+            <h3 id="questionTitle">Питання з’явиться тут</h3>
+            <p id="questionText" style="color:var(--muted);line-height:1.6;margin-top:8px;">
+              Натисни «Почати тест».
+            </p>
+            <div id="answers" class="answers"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Хімічні ігри</h2>
+            <p>Ігри для повторення елементів, формул, pH, класів сполук і реакцій.</p>
+          </div>
+        </div>
+
+        <div class="game-tabs">
+          <button class="btn ghost game-tab" data-game="guess">Вгадай елемент</button>
+          <button class="btn ghost game-tab" data-game="memory">Хімічна пам’ять</button>
+          <button class="btn ghost game-tab" data-game="ph">pH середовища</button>
+          <button class="btn ghost game-tab" data-game="classes">Класи сполук</button>
+          <button class="btn ghost game-tab" data-game="catalyst">Каталізатор</button>
+          <button class="btn ghost game-tab" data-game="runner">Reagent Runner</button>
+        </div>
+
+        <div class="glass game-box">
+          <div id="gameArea"></div>
+        </div>
+      </section>
+
+      <section id="flask" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Інтерактивна колба реакції</h2>
+            <p>Можна натискати готові ефекти або самому перетягувати реагенти в колбу й змішувати їх.</p>
+          </div>
+        </div>
+
+        <div class="flask-lab">
+          <div class="glass flask-stage">
+            <div class="flask-hint">
+              Перетягни реагенти з правої панелі прямо в колбу або просто натисни на реагент.
+            </div>
+
+            <div class="flask" id="flaskObj">
+              <div class="liquid" id="liquid"></div>
+              <div class="inside-reagents" id="insideReagents"></div>
+            </div>
+          </div>
+
+          <div class="glass card">
+            <h3>Додати реагенти</h3>
+            <p>Закинь кілька речовин у колбу, потім натисни «Змішати».</p>
+
+            <div class="reagent-bank" id="reagentBank"></div>
+
+            <div class="mix-controls">
+              <button class="btn" id="mixBtn">Змішати</button>
+              <button class="btn ghost" id="clearFlaskBtn">Очистити колбу</button>
+            </div>
+
+            <div class="result" id="mixInfo">У колбі поки нічого немає.</div>
+
+            <h3 style="margin-top:22px;">Готові ефекти</h3>
+            <div class="grid" style="margin-top:16px;">
+              <button class="btn" data-reaction="precip-white">Білий осад</button>
+              <button class="btn" data-reaction="precip-blue">Синій осад</button>
+              <button class="btn" data-reaction="gas">Газовиділення</button>
+              <button class="btn" data-reaction="boom">Вибух</button>
+              <button class="btn" data-reaction="color">Зміна кольору</button>
+              <button class="btn" data-reaction="smoke">Дим</button>
+              <button class="btn" data-reaction="glow">Світіння</button>
+            </div>
+
+            <div class="result" id="reactionInfo">
+              Приклад: AgNO₃ + NaCl → AgCl↓ + NaNO₃ — утворюється білий осад.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="helper" class="page">
+        <div class="section-head">
+          <div>
+            <h2>Довідник з хімії</h2>
+            <p>Швидкі пояснення основних тем 9 класу без зайвих позначок і сторонніх іконок.</p>
+          </div>
+        </div>
+
+        <div class="help-layout">
+          <div class="glass chat">
+            <div id="messages" class="messages">
+              <div class="msg system">
+                Введи тему або питання: pH, електроліти, солі, кислоти, основи, ОВР, молярна маса, розчини.
+              </div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" placeholder="Наприклад: поясни електролітичну дисоціацію" />
+              <button class="btn">Надіслати</button>
+            </form>
+          </div>
+
+          <div class="glass card">
+            <h3>Швидкі теми</h3>
+            <div class="tag-row">
+              <button class="btn ghost quick">Що таке pH?</button>
+              <button class="btn ghost quick">Молярна маса</button>
+              <button class="btn ghost quick">Електроліти</button>
+              <button class="btn ghost quick">ОВР</button>
+              <button class="btn ghost quick">Кислоти основи солі</button>
+              <button class="btn ghost quick">Класи сполук</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="modal">
+    <button class="btn ghost close" onclick="modal.close()">Закрити</button>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
 
   <script>
-    const MAX_THEORY = 35;
-    let loadedTheory = 0;
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
 
-    const theoryRoot = document.getElementById("theoryRoot");
+    const pages = $$(".page");
+    const navButtons = $$(".nav button[data-page]");
 
-    const theoryTopics = [
-      {
-        title: "Атом і його будова",
-        text: "Атом складається з ядра та електронної оболонки. У ядрі містяться протони й нейтрони, а навколо ядра рухаються електрони.",
-        example: "Кількість протонів визначає хімічний елемент."
-      },
-      {
-        title: "Хімічні елементи",
-        text: "Хімічний елемент — це вид атомів з однаковим зарядом ядра. Елементи позначають символами: H, O, Na, Ca, Cl.",
-        example: "O — Оксиген, H — Гідроген, Na — Натрій."
-      },
-      {
-        title: "Періодична система",
-        text: "Періодична система впорядковує елементи за зростанням заряду ядра та подібністю властивостей.",
-        example: "Метали переважно розміщені ліворуч, неметали — праворуч."
-      },
-      {
-        title: "Молекули та йони",
-        text: "Молекула — найменша частинка речовини, що зберігає її властивості. Йони — заряджені частинки.",
-        example: "Na⁺ — катіон, Cl⁻ — аніон."
-      },
-      {
-        title: "Хімічні формули",
-        text: "Формула показує склад речовини: які елементи входять до її складу і скільки атомів кожного елемента міститься.",
-        example: "H₂O містить 2 атоми Гідрогену й 1 атом Оксигену."
-      },
-      {
-        title: "Валентність",
-        text: "Валентність показує здатність атома приєднувати певну кількість інших атомів.",
-        example: "Оксиген зазвичай двовалентний, Гідроген — одновалентний."
-      },
-      {
-        title: "Ступінь окиснення",
-        text: "Ступінь окиснення — умовний заряд атома в сполуці, якщо вважати зв’язки йонними.",
-        example: "У H₂O Гідроген має +1, Оксиген має -2."
-      },
-      {
-        title: "Хімічний зв’язок",
-        text: "Хімічний зв’язок утримує атоми в молекулах або кристалах. Основні типи: йонний, ковалентний, металічний.",
-        example: "У NaCl зв’язок йонний, у O₂ — ковалентний неполярний."
-      },
-      {
-        title: "Йонний зв’язок",
-        text: "Йонний зв’язок виникає між протилежно зарядженими йонами, зазвичай між металом і неметалом.",
-        example: "Na⁺ + Cl⁻ → NaCl."
-      },
-      {
-        title: "Ковалентний зв’язок",
-        text: "Ковалентний зв’язок утворюється завдяки спільним електронним парам між атомами.",
-        example: "H₂, O₂, CO₂ мають ковалентні зв’язки."
-      },
-      {
-        title: "Кількість речовини",
-        text: "Кількість речовини позначають n і вимірюють у молях. Вона показує число структурних частинок.",
-        example: "n = m / M."
-      },
-      {
-        title: "Молярна маса",
-        text: "Молярна маса — це маса одного моля речовини. Чисельно її часто знаходять за відносною молекулярною масою.",
-        example: "M(H₂O) = 2·1 + 16 = 18 г/моль."
-      },
-      {
-        title: "Молярний об’єм газів",
-        text: "За нормальних умов один моль будь-якого газу займає об’єм 22,4 л.",
-        example: "2 моль O₂ займають 44,8 л."
-      },
-      {
-        title: "Закон збереження маси",
-        text: "Під час хімічної реакції атоми не зникають і не виникають з нічого, тому маса речовин зберігається.",
-        example: "Рівняння реакцій потрібно урівнювати коефіцієнтами."
-      },
-      {
-        title: "Хімічні рівняння",
-        text: "Хімічне рівняння — умовний запис реакції за допомогою формул і коефіцієнтів.",
-        example: "2H₂ + O₂ → 2H₂O."
-      },
-      {
-        title: "Оксиди",
-        text: "Оксиди — складні речовини, що складаються з двох елементів, один із яких Оксиген.",
-        example: "CO₂, CaO, SO₃, Fe₂O₃."
-      },
-      {
-        title: "Кислотні оксиди",
-        text: "Кислотні оксиди зазвичай утворені неметалами й відповідають кислотам.",
-        example: "CO₂ + H₂O → H₂CO₃."
-      },
-      {
-        title: "Основні оксиди",
-        text: "Основні оксиди зазвичай утворені металами й відповідають основам.",
-        example: "CaO + H₂O → Ca(OH)₂."
-      },
-      {
-        title: "Кислоти",
-        text: "Кислоти — складні речовини, у водних розчинах яких утворюються йони H⁺.",
-        example: "HCl, H₂SO₄, HNO₃."
-      },
-      {
-        title: "Основи",
-        text: "Основи містять гідроксид-іони OH⁻. Розчинні у воді основи називають лугами.",
-        example: "NaOH, KOH — луги; Cu(OH)₂ — нерозчинна основа."
-      },
-      {
-        title: "Солі",
-        text: "Солі складаються з катіонів металів або NH₄⁺ та аніонів кислотних залишків.",
-        example: "NaCl, CaCO₃, CuSO₄."
-      },
-      {
-        title: "Реакції обміну",
-        text: "Реакції обміну відбуваються між складними речовинами, які обмінюються складовими частинами.",
-        example: "AgNO₃ + NaCl → AgCl↓ + NaNO₃."
-      },
-      {
-        title: "Ознаки реакцій",
-        text: "Ознаками реакцій можуть бути виділення газу, утворення осаду, зміна кольору, виділення або поглинання теплоти.",
-        example: "CaCO₃ + HCl → CO₂↑."
-      },
-      {
-        title: "Осад",
-        text: "Осад утворюється, якщо один із продуктів реакції є нерозчинним у воді.",
-        example: "Ba²⁺ + SO₄²⁻ → BaSO₄↓."
-      },
-      {
-        title: "Газ у реакціях",
-        text: "Газ виділяється в реакціях, де один із продуктів має газоподібний стан.",
-        example: "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑."
-      },
-      {
-        title: "Електроліти",
-        text: "Електроліти — речовини, водні розчини або розплави яких проводять електричний струм завдяки йонам.",
-        example: "NaCl у воді — електроліт."
-      },
-      {
-        title: "Неелектроліти",
-        text: "Неелектроліти не утворюють йонів у розчині й не проводять електричний струм.",
-        example: "Цукор і спирт у воді — неелектроліти."
-      },
-      {
-        title: "Електролітична дисоціація",
-        text: "Електролітична дисоціація — розпад речовини на йони у водному розчині або розплаві.",
-        example: "NaCl → Na⁺ + Cl⁻."
-      },
-      {
-        title: "Йонні рівняння",
-        text: "Йонні рівняння показують, які саме йони беруть участь у реакції.",
-        example: "H⁺ + OH⁻ → H₂O."
-      },
-      {
-        title: "Нейтралізація",
-        text: "Нейтралізація — реакція між кислотою та основою, унаслідок якої утворюються сіль і вода.",
-        example: "HCl + NaOH → NaCl + H₂O."
-      },
-      {
-        title: "pH середовища",
-        text: "pH показує кислотність або лужність розчину. pH < 7 — кисле, pH = 7 — нейтральне, pH > 7 — лужне.",
-        example: "Вода має pH близько 7."
-      },
-      {
-        title: "Окиснення і відновлення",
-        text: "Окиснення — віддача електронів, відновлення — приєднання електронів.",
-        example: "Zn віддає електрони й окиснюється."
-      },
-      {
-        title: "Окисник і відновник",
-        text: "Окисник приймає електрони, а відновник віддає електрони.",
-        example: "У реакції Zn + CuSO₄ → ZnSO₄ + Cu цинк є відновником."
-      },
-      {
-        title: "Амфотерні сполуки",
-        text: "Амфотерні речовини можуть реагувати і з кислотами, і з основами.",
-        example: "Al₂O₃ і ZnO — амфотерні оксиди."
-      },
-      {
-        title: "Підсумкове повторення",
-        text: "Щоб добре знати хімію, потрібно розуміти будову речовини, вміти записувати формули, урівнювати рівняння та виконувати розрахунки.",
-        example: "Повтори тести й потренуйся у грі з колбою."
-      }
-    ];
-
-    function setBg(mode, btn) {
-      document.body.classList.remove("bg-space", "bg-toxic", "bg-plasma", "bg-paper");
-      document.body.classList.add(mode);
-      localStorage.setItem("chem-bg", mode);
-
-      document.querySelectorAll("#bgTabs button").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+    function showPage(id) {
+      pages.forEach(p => p.classList.toggle("active", p.id === id));
+      navButtons.forEach(b => b.classList.toggle("active", b.dataset.page === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function createFlyingChem() {
-      const layer = document.getElementById("flyingLayer");
-      const items = ["H₂O", "CO₂", "NaCl", "O₂", "HCl", "NaOH", "Ca", "Fe", "pH", "Ag⁺", "Cl⁻", "SO₄"];
-      for (let i = 0; i < 12; i++) {
-        const d = document.createElement("div");
-        d.className = "float-chem";
-        d.textContent = items[i % items.length];
-        d.style.left = Math.random() * 100 + "vw";
-        d.style.animationDuration = 18 + Math.random() * 20 + "s";
-        d.style.animationDelay = -Math.random() * 20 + "s";
-        d.style.top = "0";
-        layer.appendChild(d);
-      }
-    }
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.page));
+    });
 
-    function visualBlock(i) {
-      const photos = [
-        "https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=80"
-      ];
+    $$("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => showPage(btn.dataset.jump));
+    });
 
-      if (i % 5 === 0) {
-        return `
-          <div class="card svg-wrap">
-            <img
-              src="${photos[Math.floor(i / 5) % photos.length]}"
-              alt="Лабораторія"
-              style="width:100%;height:230px;object-fit:cover;border-radius:20px;opacity:0.88;"
-            >
-          </div>
-        `;
-      }
-
-      if (i % 5 === 1) {
-        return `
-          <div class="card svg-wrap">
-            <svg width="340" height="220" viewBox="0 0 340 220">
-              <rect x="65" y="35" width="210" height="145" rx="24" fill="rgba(0,234,255,0.08)" stroke="#00eaff"/>
-              <line x1="95" y1="75" x2="245" y2="75" stroke="#ff2bd6" stroke-width="5"/>
-              <line x1="95" y1="110" x2="210" y2="110" stroke="#2cff9a" stroke-width="5"/>
-              <line x1="95" y1="145" x2="235" y2="145" stroke="#ffe66d" stroke-width="5"/>
-              <circle cx="275" cy="55" r="22" fill="#ff2bd6"/>
-              <text x="100" y="200" fill="white" font-size="16" font-weight="900">схема властивостей</text>
-            </svg>
-          </div>
-        `;
-      }
-
-      if (i % 5 === 2) {
-        return `
-          <div class="card svg-wrap">
-            <svg width="340" height="220" viewBox="0 0 340 220">
-              <path d="M120 35 L220 35 L205 170 Q170 200 135 170 Z" fill="rgba(0,234,255,0.10)" stroke="#00eaff" stroke-width="4"/>
-              <path d="M140 125 Q170 105 200 125 L198 166 Q170 188 142 166 Z" fill="rgba(44,255,154,0.35)"/>
-              <circle cx="150" cy="110" r="8" fill="white"/>
-              <circle cx="188" cy="92" r="6" fill="white"/>
-              <circle cx="175" cy="72" r="5" fill="white"/>
-              <text x="108" y="205" fill="white" font-size="16" font-weight="900">дослід у пробірці</text>
-            </svg>
-          </div>
-        `;
-      }
-
-      if (i % 5 === 3) {
-        return `
-          <div class="card svg-wrap">
-            <svg width="340" height="220" viewBox="0 0 340 220">
-              <circle cx="170" cy="108" r="62" fill="rgba(255,43,214,0.10)" stroke="#ff2bd6" stroke-width="3"/>
-              <circle cx="170" cy="108" r="24" fill="#00eaff"/>
-              <circle cx="95" cy="108" r="10" fill="#ffe66d"/>
-              <circle cx="245" cy="108" r="10" fill="#ffe66d"/>
-              <circle cx="170" cy="33" r="10" fill="#2cff9a"/>
-              <circle cx="170" cy="183" r="10" fill="#2cff9a"/>
-              <line x1="170" y1="108" x2="95" y2="108" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
-              <line x1="170" y1="108" x2="245" y2="108" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
-              <text x="116" y="208" fill="white" font-size="16" font-weight="900">атомна будова</text>
-            </svg>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="card svg-wrap">
-          <svg width="340" height="220" viewBox="0 0 340 220">
-            <rect x="60" y="45" width="220" height="120" rx="28" fill="rgba(255,230,109,0.08)" stroke="#ffe66d" stroke-width="3"/>
-            <text x="94" y="95" fill="#00eaff" font-size="24" font-weight="900">m</text>
-            <text x="155" y="95" fill="white" font-size="24" font-weight="900">→</text>
-            <text x="205" y="95" fill="#2cff9a" font-size="24" font-weight="900">n</text>
-            <text x="116" y="140" fill="#ff2bd6" font-size="22" font-weight="900">n = m / M</text>
-            <text x="108" y="200" fill="white" font-size="16" font-weight="900">розрахункова схема</text>
-          </svg>
-        </div>
-      `;
-    }
-
-    function makeTheoryCard(n) {
-      const t = theoryTopics[n];
-      return `
-        <article class="card theory-card">
-          <div class="section-head">
-            <div>
-              <div class="badge">Модуль ${n + 1}/35</div>
-              <h3>${t.title}</h3>
-            </div>
-            <span class="chip">Теорія</span>
-          </div>
-
-          <div class="theory-content">
-            <div class="card">
-              <p>${t.text}</p>
-              <div class="result">
-                <b class="cyan">Приклад:</b><br>
-                ${t.example}
-              </div>
-              <div class="result">
-                <b class="yellow">Коротко:</b>
-                цей модуль допомагає краще зрозуміти основи теми та підготуватися до тестів.
-              </div>
-            </div>
-            ${visualBlock(n)}
-          </div>
-        </article>
-      `;
-    }
-
-    function addFinalTheoryBlock() {
-      if (document.getElementById("finalTheoryBlock")) return;
-
-      theoryRoot.insertAdjacentHTML("beforeend", `
-        <article id="finalTheoryBlock" class="section visible">
-          <div class="section-head">
-            <div>
-              <div class="badge">Фінал курсу</div>
-              <h2>Підсумок навчального проєкту</h2>
-              <p>
-                Ти завершив основну частину інтерактивного курсу. Далі варто
-                повторити тести, спробувати ігри та потренувати розрахунки.
-              </p>
-            </div>
-            <span class="chip">35/35</span>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <h3>Що варто запам’ятати</h3>
-              <ul>
-                <li>Хімія пояснює властивості речовин через будову частинок.</li>
-                <li>Рівняння реакцій потрібно урівнювати за законом збереження маси.</li>
-                <li>Осад, газ або вода часто показують, що реакція відбувається.</li>
-                <li>Розрахунки зручніше виконувати через кількість речовини.</li>
-              </ul>
-            </div>
-
-            <div class="card">
-              <h3>Що робити далі</h3>
-              <ol>
-                <li>Пройти тести всіх трьох рівнів.</li>
-                <li>Повторити теми, де були помилки.</li>
-                <li>Спробувати гру «Колба реакцій».</li>
-                <li>Потренувати молярну масу й задачі на розчини.</li>
-              </ol>
-            </div>
-          </div>
-        </article>
-      `);
-    }
-
-    function loadTheory() {
-      if (loadedTheory >= MAX_THEORY) {
-        document.getElementById("loader").textContent = "Усі 35 теоретичних модулів завершено.";
-        addFinalTheoryBlock();
-        return;
-      }
-
-      const next = Math.min(loadedTheory + 5, MAX_THEORY);
-      let html = "";
-      for (let i = loadedTheory; i < next; i++) {
-        html += makeTheoryCard(i);
-      }
-
-      theoryRoot.insertAdjacentHTML("beforeend", html);
-      loadedTheory = next;
-
-      document.getElementById("loader").textContent =
-        `Завантажено ${loadedTheory}/35 модулів. Прокрути нижче.`;
-
-      if (loadedTheory >= MAX_THEORY) {
-        document.getElementById("loader").textContent = "Усі 35 теоретичних модулів завершено.";
-        addFinalTheoryBlock();
-      }
-    }
-
-    const quizBank = {
-      easy: [
-        { q: "Формула води:", o: ["CO₂", "H₂O", "NaCl", "O₂"], a: 1 },
-        { q: "Формула кисню:", o: ["O₂", "H₂", "CO₂", "NaOH"], a: 0 },
-        { q: "NaCl — це:", o: ["кислота", "основа", "сіль", "оксид"], a: 2 },
-        { q: "pH = 7 означає:", o: ["кисле середовище", "лужне середовище", "нейтральне середовище", "газ"], a: 2 },
-        { q: "Електрон має заряд:", o: ["позитивний", "негативний", "нейтральний", "подвійний"], a: 1 },
-        { q: "Протон має заряд:", o: ["позитивний", "негативний", "нейтральний", "нульовий"], a: 0 },
-        { q: "Ca — це:", o: ["Кальцій", "Карбон", "Купрум", "Хлор"], a: 0 },
-        { q: "HCl — це:", o: ["сіль", "кислота", "основа", "оксид"], a: 1 },
-        { q: "NaOH — це:", o: ["кислота", "луг", "сіль", "газ"], a: 1 },
-        { q: "CO₂ належить до:", o: ["оксидів", "солей", "лугів", "металів"], a: 0 },
-        { q: "Молекула води містить:", o: ["1 H і 2 O", "2 H і 1 O", "2 O і 1 H", "тільки O"], a: 1 },
-        { q: "Хімічна формула кухонної солі:", o: ["KCl", "NaCl", "CaCO₃", "H₂SO₄"], a: 1 },
-        { q: "Кисле середовище має pH:", o: ["менше 7", "рівно 7", "більше 7", "14"], a: 0 },
-        { q: "Лужне середовище має pH:", o: ["менше 7", "рівно 7", "більше 7", "0"], a: 2 },
-        { q: "Одиниця кількості речовини:", o: ["грам", "літр", "моль", "ньютон"], a: 2 }
-      ],
-
-      medium: [
-        { q: "Тип зв'язку в MgO:", o: ["йонний", "ковалентний неполярний", "металічний", "водневий"], a: 0 },
-        { q: "Кислотний оксид:", o: ["CaO", "Na₂O", "CO₂", "MgO"], a: 2 },
-        { q: "Формула кількості речовини:", o: ["n=m/M", "m=n/V", "V=m/M", "N=M/n"], a: 0 },
-        { q: "Під час нейтралізації утворюються:", o: ["оксид і вода", "сіль і вода", "метал і кислота", "газ і метал"], a: 1 },
-        { q: "Реакція AgNO₃ + NaCl дає осад:", o: ["AgCl", "NaNO₃", "AgNO₃", "Cl₂"], a: 0 },
-        { q: "CaCO₃ під дією кислоти виділяє:", o: ["O₂", "CO₂", "H₂", "N₂"], a: 1 },
-        { q: "У рівнянні 2H₂ + O₂ → 2H₂O коефіцієнт перед O₂:", o: ["1", "2", "3", "4"], a: 0 },
-        { q: "Електроліти проводять струм завдяки:", o: ["молекулам", "йонам", "нейтронам", "ядрам"], a: 1 },
-        { q: "Сильний електроліт:", o: ["цукор", "спирт", "NaCl у воді", "олія"], a: 2 },
-        { q: "Основний оксид:", o: ["SO₃", "CO₂", "CaO", "P₂O₅"], a: 2 },
-        { q: "Формула сульфатної кислоти:", o: ["HCl", "H₂SO₄", "HNO₃", "H₂CO₃"], a: 1 },
-        { q: "Формула кальцій карбонату:", o: ["CaCO₃", "CaCl₂", "CaO", "Ca(OH)₂"], a: 0 },
-        { q: "Розчинні основи називають:", o: ["кислотами", "лугами", "солями", "оксидами"], a: 1 },
-        { q: "Йон H⁺ характерний для:", o: ["кислот", "солей", "оксидів", "металів"], a: 0 },
-        { q: "Йон OH⁻ характерний для:", o: ["кислот", "основ", "простих речовин", "газів"], a: 1 }
-      ],
-
-      hard: [
-        { q: "Відновник у Zn + CuSO₄ → ZnSO₄ + Cu:", o: ["Cu²⁺", "SO₄²⁻", "Zn", "Cu"], a: 2 },
-        { q: "Амфотерний оксид:", o: ["Na₂O", "CO₂", "Al₂O₃", "SO₃"], a: 2 },
-        { q: "Скорочене рівняння нейтралізації:", o: ["Na⁺+Cl⁻→NaCl", "H⁺+OH⁻→H₂O", "Ag⁺+NO₃⁻→AgNO₃", "H₂→2H"], a: 1 },
-        { q: "Молярна маса CaCO₃ приблизно:", o: ["56", "84", "100", "120"], a: 2 },
-        { q: "У реакції окиснення речовина:", o: ["приймає електрони", "віддає електрони", "не змінюється", "стає нейтральною"], a: 1 },
-        { q: "Окисник у реакції:", o: ["віддає електрони", "приймає електрони", "завжди метал", "завжди газ"], a: 1 },
-        { q: "Ступінь окиснення Оксигену в більшості сполук:", o: ["+1", "-1", "-2", "+2"], a: 2 },
-        { q: "Ступінь окиснення Гідрогену в більшості сполук:", o: ["+1", "-1", "+2", "0"], a: 0 },
-        { q: "Яке рівняння урівняне правильно?", o: ["H₂ + O₂ → H₂O", "2H₂ + O₂ → 2H₂O", "H₂ + 2O₂ → H₂O", "2H₂ + O₂ → H₂O"], a: 1 },
-        { q: "Осад BaSO₄ утвориться при змішуванні:", o: ["BaCl₂ і H₂SO₄", "NaCl і HCl", "KOH і NaOH", "CO₂ і H₂O"], a: 0 },
-        { q: "Газ CO₂ можна виявити за допомогою:", o: ["вапняної води", "спирту", "олії", "кухонної солі"], a: 0 },
-        { q: "Молярний об’єм газу за н.у.:", o: ["2,24 л/моль", "22,4 л/моль", "24,2 л/моль", "44,8 л/моль"], a: 1 },
-        { q: "Кількість речовини 44,8 л газу за н.у.:", o: ["1 моль", "2 моль", "0,5 моль", "4 моль"], a: 1 },
-        { q: "Якщо n=2 моль H₂O, маса води:", o: ["18 г", "36 г", "9 г", "72 г"], a: 1 },
-        { q: "У йонному рівнянні слабкі електроліти записують:", o: ["йонами", "молекулами", "електронами", "атомами окремо"], a: 1 }
-      ]
+    const themes = {
+      cyan: ["#00eaff", "#895cff", "#00ff9d"],
+      green: ["#00ff9d", "#00eaff", "#9bff6a"],
+      pink: ["#ff3d81", "#895cff", "#00eaff"],
+      gold: ["#ffd166", "#ff7b00", "#00eaff"]
     };
 
-    let quiz = [];
-    let qIndex = 0;
-    let qScore = 0;
-    let answered = false;
-
-    function startQuiz(lvl) {
-      quiz = [...quizBank[lvl]].sort(() => Math.random() - 0.5).slice(0, 15);
-      qIndex = 0;
-      qScore = 0;
-      answered = false;
-      renderQuiz();
-    }
-
-    function renderQuiz() {
-      const box = document.getElementById("quizBox");
-
-      if (qIndex >= quiz.length) {
-        box.innerHTML = `
-          <h3>Тест завершено</h3>
-          <p>Твій результат: <b class="cyan">${qScore}/${quiz.length}</b></p>
-          <div class="result">
-            ${qScore >= 13 ? "Відмінно! Ти добре орієнтуєшся в темі." :
-              qScore >= 9 ? "Добре. Є кілька тем, які варто повторити." :
-              "Потрібно повторити теорію і пройти тест ще раз."}
-          </div>
-        `;
-        return;
-      }
-
-      const item = quiz[qIndex];
-
-      box.innerHTML = `
-        <h3>Питання ${qIndex + 1}/15</h3>
-        <p>${item.q}</p>
-        <div class="quiz-options">
-          ${item.o.map((x, i) => `<button onclick="answerQuiz(${i}, this)">${x}</button>`).join("")}
-        </div>
-        <div class="result">Рахунок: ${qScore}</div>
-      `;
-
-      answered = false;
-    }
-
-    function answerQuiz(i, btn) {
-      if (answered) return;
-      answered = true;
-
-      const item = quiz[qIndex];
-      const buttons = btn.parentElement.querySelectorAll("button");
-
-      buttons[item.a].classList.add("correct");
-
-      if (i === item.a) {
-        qScore++;
-      } else {
-        btn.classList.add("wrong");
-      }
-
-      setTimeout(() => {
-        qIndex++;
-        renderQuiz();
-      }, 900);
-    }
-
-    function calcN() {
-      const m = Number(document.getElementById("calcMass").value);
-      const M = Number(document.getElementById("calcMolar").value);
-      const box = document.getElementById("calcResult");
-
-      if (!m || !M) {
-        box.innerHTML = `<span class="bad">Введи масу і молярну масу.</span>`;
-        return;
-      }
-
-      box.innerHTML = `n = m / M = ${m} / ${M} = <b class="cyan">${(m / M).toFixed(3)} моль</b>`;
-    }
-
-    function calcGas() {
-      const V = Number(document.getElementById("gasV").value);
-      const box = document.getElementById("gasResult");
-
-      if (!V) {
-        box.innerHTML = `<span class="bad">Введи об’єм газу.</span>`;
-        return;
-      }
-
-      box.innerHTML = `n = V / 22,4 = ${V} / 22,4 = <b class="cyan">${(V / 22.4).toFixed(3)} моль</b>`;
-    }
-
-    function calcPart() {
-      const m = Number(document.getElementById("partMass").value);
-      const sol = Number(document.getElementById("solutionMass").value);
-      const box = document.getElementById("partResult");
-
-      if (!m || !sol) {
-        box.innerHTML = `<span class="bad">Введи обидві маси.</span>`;
-        return;
-      }
-
-      box.innerHTML = `w = ${m} / ${sol} · 100% = <b class="cyan">${(m / sol * 100).toFixed(2)}%</b>`;
-    }
-
-    document.querySelectorAll(".game-tab").forEach(btn => {
+    $$(".theme-switch").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".game-tab").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.panel).classList.add("active");
+        const [a,b,c] = themes[btn.dataset.theme];
+        document.documentElement.style.setProperty("--a", a);
+        document.documentElement.style.setProperty("--b", b);
+        document.documentElement.style.setProperty("--c", c);
       });
     });
 
-    const elementTasks = [
-      { hint: "Елемент, що входить до складу води й має символ O.", answer: "O" },
-      { hint: "Лужний метал із символом Na.", answer: "Na" },
-      { hint: "Елемент із символом Ca, потрібний для кісток.", answer: "Ca" },
-      { hint: "Газ, який входить до складу води, символ H.", answer: "H" },
-      { hint: "Галоген, що входить до кухонної солі, символ Cl.", answer: "Cl" },
-      { hint: "Метал із символом Fe.", answer: "Fe" }
-    ];
+    function createFlyingChemistry() {
+      const layer = $("#chemFlyLayer");
+      const symbols = [
+        "H₂O", "CO₂", "NaCl", "O₂", "H₂", "CuSO₄", "AgNO₃", "HCl", "NaOH",
+        "CaCO₃", "SO₄²⁻", "OH⁻", "H⁺", "Fe", "Zn", "pH", "CH₄"
+      ];
 
-    let currentElement = null;
+      const moleculeSvg = `
+        <svg viewBox="0 0 120 120" fill="none">
+          <line x1="60" y1="60" x2="25" y2="30" stroke="currentColor" stroke-width="5" opacity=".75"/>
+          <line x1="60" y1="60" x2="95" y2="35" stroke="currentColor" stroke-width="5" opacity=".75"/>
+          <line x1="60" y1="60" x2="55" y2="102" stroke="currentColor" stroke-width="5" opacity=".75"/>
+          <circle cx="60" cy="60" r="15" fill="currentColor"/>
+          <circle cx="25" cy="30" r="10" fill="currentColor" opacity=".85"/>
+          <circle cx="95" cy="35" r="10" fill="currentColor" opacity=".85"/>
+          <circle cx="55" cy="102" r="10" fill="currentColor" opacity=".85"/>
+        </svg>
+      `;
 
-    function newElement() {
-      currentElement = elementTasks[Math.floor(Math.random() * elementTasks.length)];
-      document.getElementById("elementHint").textContent = currentElement.hint;
-      document.getElementById("elementAnswer").value = "";
-      document.getElementById("elementResult").textContent = "Очікую відповідь.";
-    }
+      for (let i = 0; i < 42; i++) {
+        const p = document.createElement("div");
+        p.className = "chem-particle";
+        const isSvg = Math.random() > .63;
+        p.innerHTML = isSvg ? moleculeSvg : symbols[Math.floor(Math.random() * symbols.length)];
 
-    function checkElement() {
-      const ans = document.getElementById("elementAnswer").value.trim();
-      const box = document.getElementById("elementResult");
+        const colors = ["var(--a)", "var(--b)", "var(--c)", "var(--warn)", "#ffffff"];
+        p.style.setProperty("--x", `${Math.random() * 100}%`);
+        p.style.setProperty("--col", colors[Math.floor(Math.random() * colors.length)]);
+        p.style.setProperty("--size", `${14 + Math.random() * 24}px`);
+        p.style.setProperty("--svg", `${34 + Math.random() * 44}px`);
+        p.style.setProperty("--time", `${12 + Math.random() * 18}s`);
+        p.style.setProperty("--delay", `${-Math.random() * 25}s`);
+        p.style.setProperty("--drift", `${-130 + Math.random() * 260}px`);
+        p.style.setProperty("--rot", `${Math.random() * 360}deg`);
 
-      if (ans.toLowerCase() === currentElement.answer.toLowerCase()) {
-        box.innerHTML = `<span class="good">Правильно!</span>`;
-      } else {
-        box.innerHTML = `<span class="bad">Ні.</span> Правильна відповідь: <b class="cyan">${currentElement.answer}</b>`;
+        layer.appendChild(p);
       }
     }
 
-    const memoryPairs = [
-      ["Вода", "H₂O"],
-      ["Кисень", "O₂"],
-      ["Кухонна сіль", "NaCl"],
-      ["Вуглекислий газ", "CO₂"]
+    createFlyingChemistry();
+
+    const moduleTitles = [
+      "Повторення: атоми, молекули, речовини",
+      "Хімічні формули та валентність",
+      "Хімічні рівняння",
+      "Закон збереження маси",
+      "Кількість речовини. Моль",
+      "Молярна маса",
+      "Розрахунки за формулами",
+      "Розчини та їх компоненти",
+      "Масова частка речовини",
+      "Електролітична дисоціація",
+      "Електроліти та неелектроліти",
+      "Йони та йонні рівняння",
+      "Кислоти: склад і властивості",
+      "Основи та луги",
+      "Солі: склад і назви",
+      "Амфотерні гідроксиди",
+      "Кислотність середовища. pH",
+      "Індикатори",
+      "Реакції обміну",
+      "Умови перебігу йонних реакцій",
+      "Якісні реакції на йони",
+      "Окисно-відновні реакції",
+      "Окисник і відновник",
+      "Ступені окиснення",
+      "Метод електронного балансу",
+      "Метали та їх активність",
+      "Ряд активності металів",
+      "Неметали та їх сполуки",
+      "Галогени",
+      "Оксиди",
+      "Класи неорганічних сполук",
+      "Генетичні зв’язки",
+      "Органічні речовини",
+      "Вуглеводні",
+      "Узагальнення курсу"
     ];
 
-    let memoryCards = [];
-    let openedMemory = [];
-    let memoryFound = 0;
+    const icons = ["H₂O","O₂","Na","Cl","Fe","Cu","Zn","Ag","CO₂","OH⁻"];
 
-    function startMemory() {
-      memoryCards = [];
-      memoryPairs.forEach((p, idx) => {
-        memoryCards.push({ text: p[0], pair: idx });
-        memoryCards.push({ text: p[1], pair: idx });
-      });
-      memoryCards.sort(() => Math.random() - 0.5);
-      openedMemory = [];
-      memoryFound = 0;
+    const modules = moduleTitles.map((title, i) => ({
+      id: i + 1,
+      title,
+      icon: icons[i % icons.length],
+      theory: `Модуль пояснює тему «${title}» за програмою 9 класу: основні поняття, приклади, формули та типові ситуації.`,
+      practice: `Практика: складання рівнянь, визначення речовин, розрахунки, спостереження ознак реакцій і висновки.`,
+      tags: i < 7 ? ["база", "формули", "розрахунки"] :
+            i < 21 ? ["розчини", "йони", "реакції"] :
+            i < 32 ? ["ОВР", "класи", "властивості"] :
+            ["органіка", "повторення", "узагальнення"]
+    }));
 
-      document.getElementById("memoryGrid").innerHTML = memoryCards.map((c, i) => `
-        <div class="mem-card" onclick="openMemory(${i})" id="mem${i}">?</div>
-      `).join("");
+    function renderModules(filter = "") {
+      const grid = $("#modulesGrid");
+      grid.innerHTML = "";
 
-      document.getElementById("memoryResult").textContent = "Відкрий дві картки.";
+      modules
+        .filter(m => (m.title + m.theory + m.tags.join(" ")).toLowerCase().includes(filter.toLowerCase()))
+        .forEach(m => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="module-number">${String(m.id).padStart(2,"0")}</div>
+            <div class="card-icon">${m.icon}</div>
+            <h3>${m.title}</h3>
+            <p>${m.theory}</p>
+            <div class="tag-row">${m.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <button class="btn ghost" style="margin-top:16px;">Відкрити модуль</button>
+          `;
+          card.querySelector("button").addEventListener("click", () => openModule(m));
+          grid.appendChild(card);
+        });
     }
 
-    function openMemory(i) {
-      const el = document.getElementById("mem" + i);
-      if (el.classList.contains("open") || openedMemory.length >= 2) return;
-
-      el.textContent = memoryCards[i].text;
-      el.classList.add("open");
-      openedMemory.push(i);
-
-      if (openedMemory.length === 2) {
-        const [a, b] = openedMemory;
-        if (memoryCards[a].pair === memoryCards[b].pair) {
-          memoryFound++;
-          openedMemory = [];
-          document.getElementById("memoryResult").innerHTML = `<span class="good">Пара знайдена!</span>`;
-
-          if (memoryFound === memoryPairs.length) {
-            document.getElementById("memoryResult").innerHTML = `<span class="good">Усі пари знайдено!</span>`;
-          }
-        } else {
-          document.getElementById("memoryResult").innerHTML = `<span class="bad">Не пара.</span>`;
-          setTimeout(() => {
-            document.getElementById("mem" + a).textContent = "?";
-            document.getElementById("mem" + b).textContent = "?";
-            document.getElementById("mem" + a).classList.remove("open");
-            document.getElementById("mem" + b).classList.remove("open");
-            openedMemory = [];
-          }, 700);
-        }
-      }
+    function openModule(m) {
+      $("#modalBody").innerHTML = `
+        <h3>Модуль ${m.id}. ${m.title}</h3>
+        <p><b>Теорія.</b> ${m.theory}</p>
+        <p><b>Практика.</b> ${m.practice}</p>
+        <ul>
+          <li>Вивчи ключові терміни теми.</li>
+          <li>Розбери приклади рівнянь.</li>
+          <li>Виконай 3 тренувальні завдання.</li>
+          <li>Перевір себе тестом або грою.</li>
+        </ul>
+        <div class="result">Завдання: склади короткий конспект і наведи один приклад реакції за темою.</div>
+      `;
+      modal.showModal();
     }
 
-    const balanceTasks = [
-      { text: "___H₂ + O₂ → 2H₂O. Який коефіцієнт перед H₂?", answer: 2 },
-      { text: "N₂ + ___H₂ → 2NH₃. Який коефіцієнт перед H₂?", answer: 3 },
-      { text: "2Na + Cl₂ → ___NaCl. Який коефіцієнт перед NaCl?", answer: 2 },
-      { text: "CaCO₃ + ___HCl → CaCl₂ + H₂O + CO₂. Який коефіцієнт перед HCl?", answer: 2 }
-    ];
+    $("#openRandomModule").addEventListener("click", () => {
+      openModule(modules[Math.floor(Math.random() * modules.length)]);
+    });
 
-    let currentBalance = null;
+    renderModules();
 
-    function newBalance() {
-      currentBalance = balanceTasks[Math.floor(Math.random() * balanceTasks.length)];
-      document.getElementById("balanceTask").textContent = currentBalance.text;
-      document.getElementById("balanceInput").value = "";
-      document.getElementById("balanceResult").textContent = "Очікую відповідь.";
-    }
+    $("#globalSearch").addEventListener("input", e => {
+      const q = e.target.value.trim();
+      if (!q) return;
+      renderModules(q);
+      showPage("modules");
+    });
 
-    function checkBalance() {
-      const val = Number(document.getElementById("balanceInput").value);
-      if (val === currentBalance.answer) {
-        document.getElementById("balanceResult").innerHTML = `<span class="good">Правильно!</span>`;
-      } else {
-        document.getElementById("balanceResult").innerHTML = `<span class="bad">Ні.</span> Правильна відповідь: <b class="cyan">${currentBalance.answer}</b>`;
-      }
-    }
-
-    let currentPh = 7;
-
-    function newPh() {
-      currentPh = Math.floor(Math.random() * 15);
-      document.getElementById("phTask").innerHTML = `pH = <b class="cyan">${currentPh}</b>`;
-      document.getElementById("phResult").textContent = "Обери відповідь.";
-    }
-
-    function checkPh(type) {
-      const correct = currentPh < 7 ? "acid" : currentPh === 7 ? "neutral" : "base";
-      document.getElementById("phResult").innerHTML =
-        type === correct ? `<span class="good">Правильно!</span>` : `<span class="bad">Ні, спробуй ще.</span>`;
-    }
-
-    const sortTasks = [
-      { f: "CO₂", t: "oxide" },
-      { f: "CaO", t: "oxide" },
-      { f: "HCl", t: "acid" },
-      { f: "H₂SO₄", t: "acid" },
-      { f: "NaOH", t: "base" },
-      { f: "Ca(OH)₂", t: "base" },
-      { f: "NaCl", t: "salt" },
-      { f: "CuSO₄", t: "salt" }
-    ];
-
-    let currentSort = null;
-
-    function newSort() {
-      currentSort = sortTasks[Math.floor(Math.random() * sortTasks.length)];
-      document.getElementById("sortFormula").innerHTML = `Формула: <b class="cyan">${currentSort.f}</b>`;
-      document.getElementById("sortResult").textContent = "Обери клас.";
-    }
-
-    function checkSort(type) {
-      document.getElementById("sortResult").innerHTML =
-        type === currentSort.t ? `<span class="good">Правильно!</span>` : `<span class="bad">Неправильно.</span>`;
-    }
-
-    const reagents = [
-      "AgNO₃", "NaCl", "Na₂CO₃", "HCl",
-      "CuSO₄", "NaOH", "FeCl₃", "BaCl₂",
-      "H₂SO₄", "H₂O₂", "MnO₂", "CaCO₃"
-    ];
-
-    const flaskReactions = [
+    const practiceItems = [
       {
-        pair: ["AgNO₃", "NaCl"],
-        title: "Утворився білий осад AgCl",
-        detail: "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
-        type: "white"
+        title: "Добування білого осаду",
+        formula: "AgNO₃ + NaCl → AgCl↓ + NaNO₃",
+        text: "При змішуванні розчинів аргентум нітрату та натрій хлориду утворюється білий осад AgCl.",
+        type: "precip"
       },
       {
-        pair: ["Na₂CO₃", "HCl"],
-        title: "Виділився газ CO₂",
-        detail: "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑",
-        type: "gas"
-      },
-      {
-        pair: ["CuSO₄", "NaOH"],
-        title: "Утворився блакитний осад Cu(OH)₂",
-        detail: "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+        title: "Синій осад купрум(II) гідроксиду",
+        formula: "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄",
+        text: "Ознака реакції — утворення блакитного або синього осаду.",
         type: "blue"
       },
       {
-        pair: ["FeCl₃", "NaOH"],
-        title: "Утворився бурий осад Fe(OH)₃",
-        detail: "FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl",
-        type: "brown"
-      },
-      {
-        pair: ["BaCl₂", "H₂SO₄"],
-        title: "Утворився білий осад BaSO₄",
-        detail: "BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl",
-        type: "white"
-      },
-      {
-        pair: ["H₂O₂", "MnO₂"],
-        title: "Почалося виділення кисню",
-        detail: "2H₂O₂ → 2H₂O + O₂↑, MnO₂ — каталізатор",
+        title: "Виділення вуглекислого газу",
+        formula: "Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑",
+        text: "Карбонати реагують із кислотами з виділенням CO₂.",
         type: "gas"
       },
       {
-        pair: ["CaCO₃", "HCl"],
-        title: "Шипіння: виділяється CO₂",
-        detail: "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑",
-        type: "gas"
-      },
-      {
-        pair: ["HCl", "NaOH"],
         title: "Нейтралізація",
-        detail: "HCl + NaOH → NaCl + H₂O",
-        type: "green"
+        formula: "HCl + NaOH → NaCl + H₂O",
+        text: "Кислота реагує з основою з утворенням солі та води.",
+        type: "neutral"
+      },
+      {
+        title: "Індикатори",
+        formula: "лакмус / фенолфталеїн / метилоранж",
+        text: "Індикатори змінюють колір залежно від кислотності середовища.",
+        type: "indicator"
+      },
+      {
+        title: "Каталітичний розклад",
+        formula: "2H₂O₂ → 2H₂O + O₂↑",
+        text: "MnO₂ прискорює розклад пероксиду водню з виділенням кисню.",
+        type: "catalyst"
       }
     ];
 
-    let flaskItems = [];
+    function practiceSvg(type) {
+      const liquidColor = type === "blue" ? "#00a8ff" :
+                          type === "gas" ? "#00ff9d" :
+                          type === "indicator" ? "#ff3d81" :
+                          type === "catalyst" ? "#ffd166" :
+                          "#00eaff";
 
-    function renderReagents() {
-      const list = document.getElementById("reagentList");
-      list.innerHTML = reagents.map(r => `
-        <span class="reagent" onclick="addToFlask('${r}')">${r}</span>
-      `).join("");
+      return `
+        <svg viewBox="0 0 300 150" fill="none">
+          <defs>
+            <linearGradient id="liq${type}" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="${liquidColor}" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#102060" stop-opacity=".85"/>
+            </linearGradient>
+          </defs>
+          <path d="M116 30h68v18l36 62c8 14-2 32-18 32H98c-16 0-26-18-18-32l36-62V30Z"
+                stroke="white" stroke-opacity=".8" stroke-width="5"/>
+          <path d="M100 104h100l13 24c4 7-1 15-9 15H96c-8 0-13-8-9-15l13-24Z"
+                fill="url(#liq${type})"/>
+          <ellipse cx="150" cy="104" rx="50" ry="10" fill="white" fill-opacity=".24"/>
+          <circle cx="72" cy="45" r="16" fill="${liquidColor}" opacity=".8"/>
+          <circle cx="232" cy="55" r="12" fill="#895cff" opacity=".8"/>
+          <line x1="87" y1="53" x2="118" y2="78" stroke="white" stroke-opacity=".65" stroke-width="4"/>
+          <line x1="220" y1="62" x2="183" y2="81" stroke="white" stroke-opacity=".65" stroke-width="4"/>
+          ${type === "gas" || type === "catalyst" ? `
+            <circle cx="132" cy="86" r="5" fill="white" opacity=".8"/>
+            <circle cx="160" cy="76" r="4" fill="white" opacity=".7"/>
+            <circle cx="176" cy="93" r="6" fill="white" opacity=".6"/>
+          ` : ""}
+          ${type === "precip" || type === "blue" ? `
+            <circle cx="132" cy="126" r="5" fill="white" opacity=".8"/>
+            <circle cx="155" cy="132" r="4" fill="white" opacity=".8"/>
+            <circle cx="177" cy="124" r="5" fill="white" opacity=".8"/>
+          ` : ""}
+        </svg>
+      `;
     }
 
-    function addToFlask(r) {
-      if (flaskItems.length >= 2) {
-        flaskItems = [];
-        resetFlaskView();
+    function renderPractice() {
+      const grid = $("#practiceGrid");
+      grid.innerHTML = "";
+
+      practiceItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="practice-visual">${practiceSvg(item.type)}</div>
+          <h3>${item.title}</h3>
+          <p><b>${item.formula}</b></p>
+          <p>${item.text}</p>
+          <button class="btn ghost" style="margin-top:14px;">Показати у колбі</button>
+        `;
+        card.querySelector("button").onclick = () => {
+          showPage("flask");
+          if (item.type === "precip") reaction("precip-white");
+          if (item.type === "blue") reaction("precip-blue");
+          if (item.type === "gas") reaction("gas");
+          if (item.type === "indicator") reaction("color");
+          if (item.type === "catalyst") reaction("glow");
+          if (item.type === "neutral") reaction("color");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    renderPractice();
+
+    const symbols = "H,He,Li,Be,B,C,N,O,F,Ne,Na,Mg,Al,Si,P,S,Cl,Ar,K,Ca,Sc,Ti,V,Cr,Mn,Fe,Co,Ni,Cu,Zn,Ga,Ge,As,Se,Br,Kr,Rb,Sr,Y,Zr,Nb,Mo,Tc,Ru,Rh,Pd,Ag,Cd,In,Sn,Sb,Te,I,Xe,Cs,Ba,La,Ce,Pr,Nd,Pm,Sm,Eu,Gd,Tb,Dy,Ho,Er,Tm,Yb,Lu,Hf,Ta,W,Re,Os,Ir,Pt,Au,Hg,Tl,Pb,Bi,Po,At,Rn,Fr,Ra,Ac,Th,Pa,U,Np,Pu,Am,Cm,Bk,Cf,Es,Fm,Md,No,Lr,Rf,Db,Sg,Bh,Hs,Mt,Ds,Rg,Cn,Nh,Fl,Mc,Lv,Ts,Og".split(",");
+    const names = "Гідроген,Гелій,Літій,Берилій,Бор,Карбон,Нітроген,Оксиген,Флуор,Неон,Натрій,Магній,Алюміній,Силіцій,Фосфор,Сульфур,Хлор,Аргон,Калій,Кальцій,Скандій,Титан,Ванадій,Хром,Манган,Ферум,Кобальт,Нікель,Купрум,Цинк,Галій,Германій,Арсен,Селен,Бром,Криптон,Рубідій,Стронцій,Ітрій,Цирконій,Ніобій,Молібден,Технецій,Рутеній,Родій,Паладій,Аргентум,Кадмій,Індій,Станум,Стибій,Телур,Йод,Ксенон,Цезій,Барій,Лантан,Церій,Празеодим,Неодим,Прометій,Самарій,Європій,Гадоліній,Тербій,Диспрозій,Гольмій,Ербій,Тулій,Ітербій,Лютецій,Гафній,Тантал,Вольфрам,Реній,Осмій,Іридій,Платина,Аурум,Меркурій,Талій,Плюмбум,Бісмут,Полоній,Астат,Радон,Францій,Радій,Актиній,Торій,Протактиній,Уран,Нептуній,Плутоній,Америцій,Кюрій,Берклій,Каліфорній,Ейнштейній,Фермій,Менделевій,Нобелій,Лоуренсій,Резерфордій,Дубній,Сіборгій,Борій,Гасій,Мейтнерій,Дармштадтій,Рентгеній,Коперницій,Ніхоній,Флеровій,Московій,Ліверморій,Теннессин,Оганесон".split(",");
+
+    const elements = symbols.map((symbol, i) => {
+      let type = "metal";
+      const z = i + 1;
+      if ([1,5,6,7,8,14,15,16,33,34,52,53].includes(z)) type = "nonmetal";
+      if ([2,9,10,17,18,36,54,86,118].includes(z)) type = "gas";
+      if (z >= 43 && z !== 44 && z !== 45 && z !== 46 && z !== 47 && z !== 48 && z !== 49 && z !== 50 && z !== 51 && z !== 52 && z !== 53 && z !== 54) type = "radio";
+      return { z, symbol, name: names[i], type };
+    });
+
+    function renderElements() {
+      const q = $("#elementSearch").value.toLowerCase();
+      const f = $("#elementFilter").value;
+      const grid = $("#periodicGrid");
+      grid.innerHTML = "";
+
+      elements
+        .filter(e => {
+          const hit = `${e.z} ${e.symbol} ${e.name}`.toLowerCase().includes(q);
+          const type = f === "all" || e.type === f;
+          return hit && type;
+        })
+        .forEach(e => {
+          const div = document.createElement("div");
+          div.className = `el ${e.type}`;
+          div.innerHTML = `
+            <div class="z">${e.z}</div>
+            <div class="sym">${e.symbol}</div>
+            <div class="name">${e.name}</div>
+          `;
+          div.onclick = () => {
+            $("#modalBody").innerHTML = `
+              <h3>${e.symbol} — ${e.name}</h3>
+              <p><b>Порядковий номер:</b> ${e.z}</p>
+              <p><b>Тип:</b> ${typeName(e.type)}</p>
+              <div class="result">Елемент можна використовувати для складання формул і розрахунків молярної маси.</div>
+            `;
+            modal.showModal();
+          };
+          grid.appendChild(div);
+        });
+    }
+
+    function typeName(t) {
+      return {
+        metal: "метал",
+        nonmetal: "неметал",
+        gas: "газ / інертний елемент",
+        radio: "радіоактивний або штучний елемент"
+      }[t] || t;
+    }
+
+    $("#elementSearch").addEventListener("input", renderElements);
+    $("#elementFilter").addEventListener("change", renderElements);
+    renderElements();
+
+    const atomicMass = {
+      H:1.008, He:4.003, Li:6.94, Be:9.012, B:10.81, C:12.011, N:14.007, O:15.999,
+      F:18.998, Ne:20.18, Na:22.99, Mg:24.305, Al:26.982, Si:28.085, P:30.974,
+      S:32.06, Cl:35.45, K:39.098, Ca:40.078, Fe:55.845, Cu:63.546, Zn:65.38,
+      Ag:107.87, Ba:137.33, I:126.90, Br:79.904, Mn:54.938
+    };
+
+    function parseFormula(formula) {
+      const tokens = formula.match(/[A-Z][a-z]?|\d+|$|$/g);
+      if (!tokens) throw new Error("Некоректна формула.");
+      const stack = [{}];
+
+      for (let i = 0; i < tokens.length; i++) {
+        const t = tokens[i];
+
+        if (t === "(") {
+          stack.push({});
+        } else if (t === ")") {
+          const group = stack.pop();
+          const mult = /^\d+$/.test(tokens[i+1]) ? +tokens[++i] : 1;
+          for (const el in group) {
+            stack[stack.length - 1][el] = (stack[stack.length - 1][el] || 0) + group[el] * mult;
+          }
+        } else if (/^[A-Z][a-z]?$/.test(t)) {
+          const mult = /^\d+$/.test(tokens[i+1]) ? +tokens[++i] : 1;
+          stack[stack.length - 1][t] = (stack[stack.length - 1][t] || 0) + mult;
+        }
       }
 
-      flaskItems.push(r);
+      if (stack.length !== 1) throw new Error("Помилка дужок у формулі.");
+      return stack[0];
+    }
 
-      document.getElementById("flaskSelected").innerHTML =
-        `У колбі: <b class="cyan">${flaskItems.join(" + ")}</b>`;
+    function molarMass(formula) {
+      const comp = parseFormula(formula);
+      let total = 0;
+      const parts = [];
 
-      if (flaskItems.length === 1) {
-        document.getElementById("flaskResult").textContent = "Додай другу речовину.";
-        smallDropEffect();
+      for (const el in comp) {
+        if (!atomicMass[el]) throw new Error(`Немає атомної маси для ${el} у локальній базі.`);
+        const add = atomicMass[el] * comp[el];
+        total += add;
+        parts.push(`${el}: ${atomicMass[el]} × ${comp[el]} = ${add.toFixed(3)}`);
+      }
+
+      return { total, parts };
+    }
+
+    $("#calcMolar").addEventListener("click", () => {
+      try {
+        const formula = $("#formulaInput").value.trim();
+        const r = molarMass(formula);
+        $("#molarResult").innerHTML = `<b>M(${formula}) = ${r.total.toFixed(3)} г/моль</b><br>${r.parts.join("<br>")}`;
+      } catch (e) {
+        $("#molarResult").textContent = e.message;
+      }
+    });
+
+    $("#calcMoles").addEventListener("click", () => {
+      const m = +$("#massInput").value;
+      const M = +$("#mmInput").value;
+      $("#molesResult").innerHTML = `n = m / M = ${m} / ${M} = <b>${(m/M).toFixed(4)} моль</b>`;
+    });
+
+    $("#calcGas").addEventListener("click", () => {
+      const n = +$("#gasN").value;
+      $("#gasResult").innerHTML = `V = n · Vm = ${n} · 22.4 = <b>${(n*22.4).toFixed(2)} л</b>`;
+    });
+
+    $("#calcW").addEventListener("click", () => {
+      const a = +$("#soluteM").value;
+      const b = +$("#solutionM").value;
+      $("#wResult").innerHTML = `w = m речовини / m розчину · 100% = <b>${(a/b*100).toFixed(2)}%</b>`;
+    });
+
+    const tests = {
+      easy: [
+        ["Формула води:", ["H2O", "CO2", "NaCl", "O2"], 0],
+        ["Одиниця кількості речовини:", ["грам", "моль", "літр", "паскаль"], 1],
+        ["NaCl — це:", ["кислота", "основа", "сіль", "оксид"], 2],
+        ["pH < 7 означає середовище:", ["кисле", "лужне", "нейтральне", "металічне"], 0],
+        ["Символ Оксигену:", ["O", "H", "N", "C"], 0],
+        ["CO2 — це:", ["оксид", "сіль", "луг", "метал"], 0],
+        ["Луги — це розчинні:", ["солі", "основи", "кислоти", "оксиди"], 1],
+        ["Кухонна сіль:", ["NaCl", "KOH", "HCl", "CaO"], 0],
+        ["HCl — це:", ["кислота", "луг", "метал", "індикатор"], 0],
+        ["Фенолфталеїн у лузі:", ["малиновий", "синій", "чорний", "жовтий"], 0],
+        ["Молярний об’єм газу за н.у.:", ["22.4 л/моль", "1 л/моль", "100 л/моль", "2.24 л/моль"], 0],
+        ["Електрон має заряд:", ["негативний", "позитивний", "нульовий", "подвійний"], 0],
+        ["Fe — це:", ["Ферум", "Флуор", "Фосфор", "Францій"], 0],
+        ["AgNO3 + NaCl дає осад:", ["AgCl", "NaNO3", "H2O", "CO2"], 0],
+        ["Індикатори визначають:", ["середовище", "масу", "температуру", "тиск"], 0]
+      ],
+      medium: [
+        ["Кислота у воді утворює йон:", ["H+", "OH-", "Na+", "Cl-"], 0],
+        ["Кислота + основа →", ["сіль + вода", "оксид + газ", "метал + вода", "кислота + газ"], 0],
+        ["Ca(OH)2 — це:", ["луг", "кислота", "сіль", "кислотний оксид"], 0],
+        ["Масова частка:", ["m речовини / m розчину", "V/n", "m/M", "pH+7"], 0],
+        ["Окиснення — це:", ["віддача електронів", "приєднання електронів", "розчинення", "випаровування"], 0],
+        ["Відновник:", ["віддає електрони", "приймає електрони", "не змінюється", "є індикатором"], 0],
+        ["SO3 — це:", ["кислотний оксид", "основний оксид", "сіль", "луг"], 0],
+        ["Cu(OH)2 має осад:", ["синій", "білий", "чорний", "жовтий"], 0],
+        ["BaSO4 — це:", ["осад", "газ", "луг", "індикатор"], 0],
+        ["Електроліти проводять струм через:", ["йони", "нейтрони", "фотони", "атоми без заряду"], 0],
+        ["pH = 7:", ["нейтральне", "кисле", "лужне", "окисне"], 0],
+        ["H2SO4 — кислота:", ["сульфатна", "хлоридна", "нітратна", "карбонатна"], 0],
+        ["Al(OH)3 — гідроксид:", ["амфотерний", "лише кислотний", "газуватий", "інертний"], 0],
+        ["Cl2 + 2KI → 2KCl + I2. Хлор:", ["окисник", "відновник", "осад", "луг"], 0],
+        ["Молярна маса CO2 приблизно:", ["44", "18", "32", "58.5"], 0]
+      ],
+      hard: [
+        ["Реакція обміну йде до кінця, якщо утворюється:", ["осад, газ або вода", "будь-яка суміш", "лише метал", "лише світло"], 0],
+        ["Ступінь окиснення S у H2SO4:", ["+6", "+4", "-2", "0"], 0],
+        ["У KMnO4 Манган:", ["+7", "+2", "+4", "0"], 0],
+        ["Скорочене рівняння для AgCl:", ["Ag+ + Cl- → AgCl↓", "Na+ + NO3- → NaNO3", "H+ + OH- → H2", "CO2 + H2O → H2CO3"], 0],
+        ["Сильний електроліт:", ["NaOH", "C2H5OH", "цукор", "дистильована вода"], 0],
+        ["Zn + 2HCl → ZnCl2 + H2. Zn:", ["відновник", "окисник", "індикатор", "каталізатор"], 0],
+        ["Кальцій карбонат:", ["CaCO3", "CaCl2", "CaSO4", "CaO"], 0],
+        ["Амфотерний оксид:", ["Al2O3", "SO3", "Na2O", "CO2"], 0],
+        ["Нейтралізація скорочено:", ["H+ + OH- → H2O", "Na+ + Cl- → NaCl", "H2 + O2 → H2O", "CO2 → C + O2"], 0],
+        ["Ba2+ і SO4^2- утворюють:", ["BaSO4", "BaCl2", "Na2SO4", "H2SO4"], 0],
+        ["Каталізатор розкладу H2O2:", ["MnO2", "NaCl", "H2O", "CO2"], 0],
+        ["Активніший за водень:", ["Zn", "Cu", "Ag", "Au"], 0],
+        ["У CH4 Карбон має:", ["-4", "+4", "0", "+2"], 0],
+        ["CO2 з кислотою дає:", ["карбонат", "хлорид", "сульфат", "оксид"], 0],
+        ["Дисоціація — це:", ["розпад на йони", "горіння", "плавлення", "випаровування"], 0]
+      ]
+    };
+
+    let currentTest = [];
+    let qIndex = 0;
+    let score = 0;
+    let locked = false;
+
+    $("#startTest").addEventListener("click", () => {
+      currentTest = tests[$("#testLevel").value].map(x => [...x]);
+      qIndex = 0;
+      score = 0;
+      locked = false;
+      showQuestion();
+    });
+
+    function showQuestion() {
+      if (qIndex >= currentTest.length) {
+        $("#questionTitle").textContent = "Тест завершено";
+        $("#questionText").innerHTML = `Результат: <b>${score}/${currentTest.length}</b>`;
+        $("#answers").innerHTML = "";
+        $("#testStats").innerHTML = `Підсумок: <b>${score}</b> правильних із <b>${currentTest.length}</b>.`;
         return;
       }
 
-      runFlaskReaction();
+      locked = false;
+      const [q, ans] = currentTest[qIndex];
+      $("#questionTitle").textContent = `Питання ${qIndex + 1} / ${currentTest.length}`;
+      $("#questionText").textContent = q;
+      $("#testStats").innerHTML = `Поточний результат: <b>${score}</b> / ${qIndex}`;
+      $("#answers").innerHTML = "";
+
+      ans.forEach((a, i) => {
+        const div = document.createElement("div");
+        div.className = "answer";
+        div.textContent = a;
+        div.addEventListener("click", () => answerQuestion(div, i));
+        $("#answers").appendChild(div);
+      });
     }
 
-    function runFlaskReaction() {
-      const reaction = flaskReactions.find(r => {
-        return r.pair.every(x => flaskItems.includes(x));
+    function answerQuestion(div, i) {
+      if (locked) return;
+      locked = true;
+      const correct = currentTest[qIndex][2];
+
+      $$(".answer").forEach((a, idx) => {
+        if (idx === correct) a.classList.add("correct");
+        if (idx === i && i !== correct) a.classList.add("wrong");
       });
 
-      const result = document.getElementById("flaskResult");
-      const flask = document.getElementById("bigFlask");
+      if (i === correct) score++;
 
-      flask.classList.add("flash-reaction");
-      setTimeout(() => flask.classList.remove("flash-reaction"), 500);
+      setTimeout(() => {
+        qIndex++;
+        showQuestion();
+      }, 900);
+    }
 
-      if (!reaction) {
-        result.innerHTML = `
-          <b class="yellow">Помітної реакції немає.</b><br>
-          Спробуй іншу пару речовин.
-        `;
-        smallDropEffect();
+    const gameArea = $("#gameArea");
+
+    $$(".game-tab").forEach(btn => {
+      btn.addEventListener("click", () => loadGame(btn.dataset.game));
+    });
+
+    function loadGame(name) {
+      if (name === "guess") gameGuess();
+      if (name === "memory") gameMemory();
+      if (name === "ph") gamePh();
+      if (name === "classes") gameClasses();
+      if (name === "catalyst") gameCatalyst();
+      if (name === "runner") gameRunner();
+    }
+
+    function gameGuess() {
+      const e = elements[Math.floor(Math.random() * 36)];
+      const options = [e.symbol];
+
+      while (options.length < 4) {
+        const x = elements[Math.floor(Math.random() * 36)].symbol;
+        if (!options.includes(x)) options.push(x);
+      }
+
+      options.sort(() => Math.random() - .5);
+
+      gameArea.innerHTML = `
+        <h3>Вгадай елемент</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">Який символ має елемент <b>${e.name}</b>?</p>
+        <div class="grid">${options.map(o => `<button class="btn ghost guess">${o}</button>`).join("")}</div>
+        <div class="result" id="guessRes"></div>
+      `;
+
+      $$(".guess").forEach(b => {
+        b.onclick = () => {
+          $("#guessRes").innerHTML = b.textContent === e.symbol
+            ? `Правильно. ${e.name} — ${e.symbol}.`
+            : `Неправильно. Правильна відповідь: ${e.symbol}.`;
+        };
+      });
+    }
+
+    function gameMemory() {
+      const syms = ["H","O","Na","Cl","C","Fe"];
+      const deck = [...syms, ...syms].sort(() => Math.random() - .5);
+      let first = null;
+      let matched = 0;
+
+      gameArea.innerHTML = `
+        <h3>Хімічна пам’ять</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">Знайди пари однакових символів.</p>
+        <div class="memory-grid">${deck.map((s,i) => `<div class="mem closed" data-i="${i}" data-s="${s}">${s}</div>`).join("")}</div>
+        <div class="result" id="memRes">Відкрий дві картки.</div>
+      `;
+
+      $$(".mem").forEach(card => {
+        card.onclick = () => {
+          if (!card.classList.contains("closed")) return;
+          card.classList.remove("closed");
+
+          if (!first) {
+            first = card;
+            return;
+          }
+
+          if (first.dataset.s === card.dataset.s) {
+            matched++;
+            $("#memRes").textContent = `Пара знайдена. Знайдено: ${matched}/6`;
+            first = null;
+            if (matched === 6) $("#memRes").innerHTML = "Перемога.";
+          } else {
+            setTimeout(() => {
+              first.classList.add("closed");
+              card.classList.add("closed");
+              first = null;
+            }, 700);
+          }
+        };
+      });
+    }
+
+    function gamePh() {
+      const value = Math.floor(Math.random() * 14) + 1;
+      const correct = value < 7 ? "кисле" : value > 7 ? "лужне" : "нейтральне";
+
+      gameArea.innerHTML = `
+        <h3>pH середовища</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">pH = <b>${value}</b>. Яке це середовище?</p>
+        <div class="grid">
+          <button class="btn ghost phAns">кисле</button>
+          <button class="btn ghost phAns">нейтральне</button>
+          <button class="btn ghost phAns">лужне</button>
+        </div>
+        <div class="result" id="phGameRes"></div>
+      `;
+
+      $$(".phAns").forEach(b => {
+        b.onclick = () => {
+          $("#phGameRes").innerHTML = b.textContent === correct ? "Правильно." : `Неправильно. Правильно: ${correct}.`;
+        };
+      });
+    }
+
+    function gameClasses() {
+      const tasks = [
+        ["H2SO4","кислота"],
+        ["NaOH","основа"],
+        ["CaCO3","сіль"],
+        ["CO2","оксид"],
+        ["Al(OH)3","амфотерний гідроксид"]
+      ];
+
+      const t = tasks[Math.floor(Math.random() * tasks.length)];
+
+      gameArea.innerHTML = `
+        <h3>Класи сполук</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">До якого класу належить <b>${t[0]}</b>?</p>
+        <div class="grid">
+          ${["кислота","основа","сіль","оксид","амфотерний гідроксид"].map(x => `<button class="btn ghost classAns">${x}</button>`).join("")}
+        </div>
+        <div class="result" id="classRes"></div>
+      `;
+
+      $$(".classAns").forEach(b => {
+        b.onclick = () => {
+          $("#classRes").innerHTML = b.textContent === t[1] ? "Правильно." : `Правильно: ${t[1]}.`;
+        };
+      });
+    }
+
+    function gameCatalyst() {
+      gameArea.innerHTML = `
+        <h3>Каталізатор реакції</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">Для розкладу H₂O₂ → H₂O + O₂ часто використовують:</p>
+        <div class="grid">
+          ${["MnO2","NaCl","CO2","H2O"].map(x => `<button class="btn ghost catAns">${x}</button>`).join("")}
+        </div>
+        <div class="result" id="catRes"></div>
+      `;
+
+      $$(".catAns").forEach(b => {
+        b.onclick = () => {
+          $("#catRes").innerHTML = b.textContent === "MnO2"
+            ? "Правильно. MnO₂ прискорює розклад пероксиду водню."
+            : "Неправильно. Каталізатор — MnO₂.";
+        };
+      });
+    }
+
+    let runnerTimer = null;
+
+    function gameRunner() {
+      gameArea.innerHTML = `
+        <h3>Reagent Runner</h3>
+        <p style="color:var(--muted);margin:8px 0 16px;">Натискай пробіл, щоб підстрибувати. Збирай колби, уникай небезпечних речовин.</p>
+        <div class="runner" id="runner">
+          <div class="runner-player" id="player">⚗</div>
+        </div>
+        <div class="result" id="runRes">Очки: 0</div>
+      `;
+
+      let scoreRun = 0;
+      let jumping = false;
+      const runner = $("#runner");
+      const player = $("#player");
+
+      clearInterval(runnerTimer);
+
+      document.onkeydown = e => {
+        if (e.code === "Space" && !jumping && $("#games").classList.contains("active")) {
+          jumping = true;
+          player.style.transition = ".28s";
+          player.style.bottom = "150px";
+          setTimeout(() => player.style.bottom = "28px", 320);
+          setTimeout(() => jumping = false, 620);
+        }
+      };
+
+      runnerTimer = setInterval(() => {
+        if (!$("#games").classList.contains("active")) return;
+
+        const item = document.createElement("div");
+        const good = Math.random() > .35;
+        item.className = "runner-item";
+        item.textContent = good ? "H₂O" : "!";
+        item.style.bottom = "34px";
+        item.style.background = good ? "rgba(0,255,157,.18)" : "rgba(255,61,129,.18)";
+        item.style.border = "1px solid rgba(255,255,255,.18)";
+        runner.appendChild(item);
+
+        const check = setInterval(() => {
+          const pr = player.getBoundingClientRect();
+          const ir = item.getBoundingClientRect();
+          const hit = !(pr.right < ir.left || pr.left > ir.right || pr.bottom < ir.top || pr.top > ir.bottom);
+
+          if (hit) {
+            if (good) scoreRun++;
+            else scoreRun = Math.max(0, scoreRun - 2);
+            $("#runRes").textContent = `Очки: ${scoreRun}`;
+            item.remove();
+            clearInterval(check);
+          }
+        }, 40);
+
+        setTimeout(() => {
+          item.remove();
+          clearInterval(check);
+        }, 3100);
+      }, 1200);
+    }
+
+    loadGame("guess");
+
+    const flask = $("#flaskObj");
+    const liquid = $("#liquid");
+    const insideReagents = $("#insideReagents");
+
+    const reagents = [
+      "AgNO3", "NaCl", "CuSO4", "NaOH", "HCl", "Na2CO3",
+      "H2O2", "MnO2", "Fe", "S", "Indicator", "CaCO3"
+    ];
+
+    const selectedReagents = [];
+
+    function renderReagents() {
+      const bank = $("#reagentBank");
+      bank.innerHTML = "";
+
+      reagents.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "reagent";
+        div.draggable = true;
+        div.textContent = r;
+
+        div.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", r);
+        });
+
+        div.addEventListener("click", () => addReagent(r));
+
+        bank.appendChild(div);
+      });
+    }
+
+    renderReagents();
+
+    flask.addEventListener("dragover", e => {
+      e.preventDefault();
+      flask.classList.add("drag-over");
+    });
+
+    flask.addEventListener("dragleave", () => {
+      flask.classList.remove("drag-over");
+    });
+
+    flask.addEventListener("drop", e => {
+      e.preventDefault();
+      flask.classList.remove("drag-over");
+      const r = e.dataTransfer.getData("text/plain");
+      if (r) addReagent(r);
+    });
+
+    function addReagent(r) {
+      selectedReagents.push(r);
+      renderInsideReagents();
+      splashDrop();
+      $("#mixInfo").innerHTML = `У колбі: <b>${selectedReagents.join(" + ")}</b>`;
+    }
+
+    function renderInsideReagents() {
+      insideReagents.innerHTML = selectedReagents
+        .map(r => `<span class="inside-pill">${r}</span>`)
+        .join("");
+    }
+
+    function splashDrop() {
+      bubbles(8);
+      liquid.style.height = `${Math.min(70, 52 + selectedReagents.length * 2)}%`;
+    }
+
+    $("#clearFlaskBtn").addEventListener("click", clearFlask);
+
+    function clearFlask() {
+      selectedReagents.length = 0;
+      insideReagents.innerHTML = "";
+      liquid.style.height = "52%";
+      liquid.style.background = "linear-gradient(180deg, rgba(0,234,255,.72), rgba(0,95,255,.68))";
+      flask.classList.remove("flash", "glow");
+      $("#mixInfo").textContent = "Колбу очищено.";
+    }
+
+    $("#mixBtn").addEventListener("click", mixReagents);
+
+    function has(...items) {
+      return items.every(x => selectedReagents.includes(x));
+    }
+
+    function mixReagents() {
+      flask.classList.remove("flash", "glow");
+
+      if (selectedReagents.length < 2) {
+        $("#mixInfo").textContent = "Додай хоча б два реагенти.";
         return;
       }
 
-      result.innerHTML = `
-        <b class="good">${reaction.title}</b><br>
-        <span class="formula">${reaction.detail}</span>
-      `;
-
-      resetFlaskLiquid();
-
-      if (reaction.type === "gas") {
-        flask.classList.add("flask-liquid-green");
-        gasEffect();
+      if (has("AgNO3", "NaCl")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(220,250,255,.88), rgba(80,155,255,.70))";
+        precip("#ffffff", 34);
+        $("#mixInfo").innerHTML = "<b>AgNO₃ + NaCl → AgCl↓ + NaNO₃</b><br>Утворився білий осад аргентум хлориду.";
+        return;
       }
 
-      if (reaction.type === "white") {
-        flask.classList.add("flask-liquid-white");
-        precipitateEffect("#ffffff");
+      if (has("CuSO4", "NaOH")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(0,160,255,.82), rgba(0,45,180,.72))";
+        precip("#00a8ff", 38);
+        $("#mixInfo").innerHTML = "<b>CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄</b><br>Утворився синій осад.";
+        return;
       }
 
-      if (reaction.type === "blue") {
-        flask.classList.add("flask-liquid-blue");
-        precipitateEffect("#00b7ff");
+      if (has("HCl", "Na2CO3") || has("HCl", "CaCO3")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(0,255,157,.72), rgba(0,90,80,.72))";
+        bubbles(60);
+        smoke(8);
+        $("#mixInfo").innerHTML = "<b>Карбонат + кислота → сіль + H₂O + CO₂↑</b><br>Виділяється газ.";
+        return;
       }
 
-      if (reaction.type === "brown") {
-        flask.classList.add("flask-liquid-brown");
-        precipitateEffect("#8b4a20");
+      if (has("H2O2", "MnO2")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(255,209,102,.78), rgba(170,80,0,.72))";
+        bubbles(70);
+        flask.classList.add("glow");
+        $("#mixInfo").innerHTML = "<b>2H₂O₂ → 2H₂O + O₂↑</b><br>MnO₂ працює як каталізатор, виділяється кисень.";
+        return;
       }
 
-      if (reaction.type === "green") {
-        flask.classList.add("flask-liquid-green");
-        gasEffect(5);
+      if (has("HCl", "NaOH")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(0,234,255,.62), rgba(0,120,190,.68))";
+        sparks(10);
+        $("#mixInfo").innerHTML = "<b>HCl + NaOH → NaCl + H₂O</b><br>Реакція нейтралізації.";
+        return;
+      }
+
+      if (has("Indicator", "HCl")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(255,61,129,.85), rgba(120,0,70,.75))";
+        $("#mixInfo").innerHTML = "<b>Індикатор + кислота</b><br>Колір змінився на червоно-рожевий.";
+        return;
+      }
+
+      if (has("Indicator", "NaOH")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(137,92,255,.86), rgba(50,0,125,.76))";
+        $("#mixInfo").innerHTML = "<b>Індикатор + луг</b><br>Колір змінився на фіолетово-малиновий.";
+        return;
+      }
+
+      if (has("Fe", "S")) {
+        liquid.style.background = "linear-gradient(180deg, rgba(255,120,0,.86), rgba(90,20,0,.78))";
+        flask.classList.add("flash");
+        sparks(45);
+        smoke(14);
+        $("#mixInfo").innerHTML = "<b>Fe + S → FeS</b><br>Модель реакції сполучення з виділенням тепла.";
+        return;
+      }
+
+      liquid.style.background = "linear-gradient(180deg, rgba(137,92,255,.7), rgba(0,80,120,.75))";
+      crystals(24);
+      $("#mixInfo").innerHTML = `Суміш: <b>${selectedReagents.join(" + ")}</b><br>Яскравої реакції в базі немає, але утворилася умовна кристалічна суміш.`;
+    }
+
+    $$("[data-reaction]").forEach(btn => {
+      btn.addEventListener("click", () => reaction(btn.dataset.reaction));
+    });
+
+    function reaction(type) {
+      flask.classList.remove("flash", "glow");
+      liquid.style.background = "";
+
+      if (type === "precip-white") {
+        liquid.style.background = "linear-gradient(180deg, rgba(220,250,255,.88), rgba(80,155,255,.70))";
+        precip("#ffffff", 32);
+        $("#reactionInfo").innerHTML = "AgNO₃ + NaCl → AgCl↓ + NaNO₃. Білий осад.";
+      }
+
+      if (type === "precip-blue") {
+        liquid.style.background = "linear-gradient(180deg, rgba(0,160,255,.82), rgba(0,45,180,.72))";
+        precip("#00a8ff", 36);
+        $("#reactionInfo").innerHTML = "CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄. Синій осад.";
+      }
+
+      if (type === "gas") {
+        bubbles(55);
+        $("#reactionInfo").innerHTML = "Карбонат + кислота → сіль + H₂O + CO₂↑. Виділення газу.";
+      }
+
+      if (type === "boom") {
+        flask.classList.add("flash");
+        sparks(58);
+        bubbles(25);
+        smoke(10);
+        $("#reactionInfo").innerHTML = "Модель швидкої екзотермічної реакції: спалах, гази, дим.";
+      }
+
+      if (type === "color") {
+        const colors = [
+          "linear-gradient(180deg, rgba(255,61,129,.84), rgba(100,0,80,.75))",
+          "linear-gradient(180deg, rgba(0,255,157,.77), rgba(0,90,80,.75))",
+          "linear-gradient(180deg, rgba(255,209,102,.84), rgba(160,80,0,.75))",
+          "linear-gradient(180deg, rgba(137,92,255,.84), rgba(40,0,120,.75))"
+        ];
+        liquid.style.background = colors[Math.floor(Math.random()*colors.length)];
+        $("#reactionInfo").innerHTML = "Зміна кольору може показувати утворення нових речовин або зміну середовища.";
+      }
+
+      if (type === "smoke") {
+        smoke(24);
+        $("#reactionInfo").innerHTML = "Дим або туман — модель утворення дрібних частинок чи парів.";
+      }
+
+      if (type === "glow") {
+        flask.classList.add("glow");
+        liquid.style.background = "linear-gradient(180deg, rgba(0,255,157,.84), rgba(0,100,70,.78))";
+        sparks(22);
+        $("#reactionInfo").innerHTML = "Світіння — умовна модель хемілюмінесценції.";
       }
     }
 
-    function resetFlaskLiquid() {
-      const flask = document.getElementById("bigFlask");
-      flask.classList.remove(
-        "flask-liquid-blue",
-        "flask-liquid-white",
-        "flask-liquid-brown",
-        "flask-liquid-green"
-      );
-    }
-
-    function resetFlaskView() {
-      resetFlaskLiquid();
-      document.querySelectorAll(".flask-bubble, .precipitate-dot").forEach(x => x.remove());
-      document.getElementById("flaskSelected").textContent = "Колба порожня.";
-      document.getElementById("flaskResult").textContent = "Додай першу речовину.";
-    }
-
-    function clearFlask() {
-      flaskItems = [];
-      resetFlaskView();
-    }
-
-    function gasEffect(count = 16) {
-      const stage = document.getElementById("flaskStage");
-
-      for (let i = 0; i < count; i++) {
+    function bubbles(n) {
+      for (let i = 0; i < n; i++) {
         setTimeout(() => {
           const b = document.createElement("div");
-          b.className = "flask-bubble";
-          const size = 8 + Math.random() * 18;
-          b.style.width = size + "px";
-          b.style.height = size + "px";
-          b.style.left = 42 + Math.random() * 16 + "%";
-          b.style.bottom = 105 + Math.random() * 40 + "px";
-          stage.appendChild(b);
-          setTimeout(() => b.remove(), 1600);
-        }, i * 90);
-      }
-    }
-
-    function precipitateEffect(color = "#fff") {
-      const stage = document.getElementById("flaskStage");
-
-      for (let i = 0; i < 28; i++) {
-        setTimeout(() => {
-          const d = document.createElement("div");
-          d.className = "precipitate-dot";
-          d.style.background = color;
-          d.style.boxShadow = `0 0 10px ${color}`;
-          d.style.left = 42 + Math.random() * 17 + "%";
-          d.style.bottom = 55 + Math.random() * 36 + "px";
-          stage.appendChild(d);
+          b.className = "bubble";
+          b.style.left = `${30 + Math.random() * 170}px`;
+          b.style.animationDuration = `${1.2 + Math.random()*1.6}s`;
+          flask.appendChild(b);
+          setTimeout(() => b.remove(), 3000);
         }, i * 35);
       }
     }
 
-    function smallDropEffect() {
-      const stage = document.getElementById("flaskStage");
-      const d = document.createElement("div");
-      d.className = "precipitate-dot";
-      d.style.background = "#00eaff";
-      d.style.boxShadow = "0 0 12px #00eaff";
-      d.style.left = "50%";
-      d.style.bottom = "130px";
-      stage.appendChild(d);
-      setTimeout(() => d.remove(), 1200);
+    function precip(color, n) {
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+          const p = document.createElement("div");
+          p.className = "precip";
+          p.style.left = `${25 + Math.random()*185}px`;
+          p.style.top = `${90 + Math.random()*80}px`;
+          p.style.background = color;
+          p.style.boxShadow = `0 0 14px ${color}`;
+          flask.appendChild(p);
+          setTimeout(() => p.remove(), 2700);
+        }, i * 32);
+      }
     }
 
-    function randomReactionHint() {
-      const r = flaskReactions[Math.floor(Math.random() * flaskReactions.length)];
-      document.getElementById("flaskResult").innerHTML =
-        `Підказка: спробуй <b class="cyan">${r.pair[0]}</b> + <b class="cyan">${r.pair[1]}</b>`;
+    function smoke(n) {
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+          const s = document.createElement("div");
+          s.className = "smoke";
+          s.style.left = `${75 + Math.random()*92}px`;
+          s.style.animationDuration = `${1.5 + Math.random()*1.7}s`;
+          flask.appendChild(s);
+          setTimeout(() => s.remove(), 3300);
+        }, i * 80);
+      }
     }
 
-    let runnerScore = 0;
-
-    function runnerJump() {
-      const p = document.getElementById("runnerPlayer");
-      if (p.classList.contains("jump")) return;
-
-      p.classList.add("jump");
-      runnerScore++;
-      document.getElementById("runnerScore").textContent = "Рахунок: " + runnerScore;
-
-      setTimeout(() => p.classList.remove("jump"), 560);
+    function sparks(n) {
+      for (let i = 0; i < n; i++) {
+        const sp = document.createElement("div");
+        sp.className = "spark";
+        sp.style.left = "118px";
+        sp.style.top = "165px";
+        sp.style.setProperty("--x", `${-125 + Math.random()*250}px`);
+        sp.style.setProperty("--y", `${-145 + Math.random()*250}px`);
+        flask.appendChild(sp);
+        setTimeout(() => sp.remove(), 900);
+      }
     }
 
-    function init() {
-      const savedBg = localStorage.getItem("chem-bg") || "bg-space";
-      document.body.classList.remove("bg-space", "bg-toxic", "bg-plasma", "bg-paper");
-      document.body.classList.add(savedBg);
-
-      createFlyingChem();
-      loadTheory();
-      newElement();
-      startMemory();
-      newBalance();
-      newPh();
-      newSort();
-      renderReagents();
-
-      const observer = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) loadTheory();
-      }, { rootMargin: "260px" });
-
-      observer.observe(document.getElementById("sentinel"));
+    function crystals(n) {
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+          const c = document.createElement("div");
+          c.className = "crystal";
+          c.style.left = `${30 + Math.random()*170}px`;
+          c.style.top = `${180 + Math.random()*120}px`;
+          flask.appendChild(c);
+          setTimeout(() => c.remove(), 2500);
+        }, i * 45);
+      }
     }
 
-    init();
+    const knowledge = [
+      {
+        keys: ["ph", "піаш", "кисл", "лужн", "нейтрал"],
+        text: "pH — показник кислотності. pH < 7 — кисле середовище, pH = 7 — нейтральне, pH > 7 — лужне."
+      },
+      {
+        keys: ["молярн", "маса", "формул"],
+        text: "Молярна маса — маса 1 моль речовини. Її знаходять як суму атомних мас усіх атомів у формулі."
+      },
+      {
+        keys: ["електрол", "дисоці"],
+        text: "Електроліти — речовини, розчини або розплави яких проводять струм. Дисоціація — розпад на йони."
+      },
+      {
+        keys: ["овр", "окис", "віднов", "електрон"],
+        text: "ОВР — реакції зі зміною ступенів окиснення. Окиснення — віддача електронів, відновлення — приєднання."
+      },
+      {
+        keys: ["кислот", "основ", "сол", "класи"],
+        text: "Кислоти містять Гідроген і кислотний залишок, основи — метал і OH-групу, солі — катіон металу та кислотний залишок."
+      },
+      {
+        keys: ["розчин", "масова частка"],
+        text: "Розчин складається з розчинника і розчиненої речовини. Масова частка: w = m речовини / m розчину · 100%."
+      }
+    ];
+
+    $("#chatForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const text = $("#chatInput").value.trim();
+      if (!text) return;
+      addMsg(text, "user");
+      $("#chatInput").value = "";
+
+      setTimeout(() => {
+        addMsg(answerInfo(text), "system");
+      }, 250);
+    });
+
+    $$(".quick").forEach(b => {
+      b.onclick = () => {
+        $("#chatInput").value = b.textContent;
+        $("#chatForm").dispatchEvent(new Event("submit"));
+      };
+    });
+
+    function addMsg(text, who) {
+      const div = document.createElement("div");
+      div.className = `msg ${who}`;
+      div.textContent = text;
+      $("#messages").appendChild(div);
+      $("#messages").scrollTop = $("#messages").scrollHeight;
+    }
+
+    function answerInfo(input) {
+      const q = input.toLowerCase();
+
+      for (const item of knowledge) {
+        if (item.keys.some(k => q.includes(k))) return item.text;
+      }
+
+      if (/^[A-Z][A-Za-z0-9()]+$/.test(input.trim())) {
+        try {
+          const r = molarMass(input.trim());
+          return `Молярна маса ${input.trim()} ≈ ${r.total.toFixed(3)} г/моль.`;
+        } catch {}
+      }
+
+      return "Можна запитати про pH, електроліти, кислоти, основи, солі, ОВР, розчини або молярну масу.";
+    }
+
+    $("#calcMolar").click();
   </script>
+</body>
+</html>
+
 </body>
 </html>
